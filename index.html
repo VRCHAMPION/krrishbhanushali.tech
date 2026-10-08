@@ -1,0 +1,1534 @@
+`
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Krrish Bhanushali | API Security & Backend Engineering</title>
+  <meta name="description"
+    content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. API security, honeypots and backend systems." />
+  <meta name="theme-color" content="#d8d0bf" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Krrish Bhanushali | Workstation 2026" />
+  <meta property="og:description"
+    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, GST Invoice Scanner, Cineverse." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a1410'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffb000' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --desk: #d8d0bf;
+      --win: #fff8ef;
+      --card: #f6eddc;
+      --dim: #ede2ce;
+      --ink: #111;
+      --mu: #5a524b;
+      --crt: #16110b;
+      --amb: #ffb000;
+      --amb2: #ffcc4d;
+      --red: #c41e3a;
+      --paper: #f3f6ef;
+      --band: #e4ecdf;
+      --crtf: "VT323", monospace;
+      --pix: "Press Start 2P", monospace;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font: 400 15px/1.6 var(--sans);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1px,
+          transparent 1px);
+      background-size: 4px 4px;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+    }
+
+    /* menu bar */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--win);
+      border-bottom: 2px solid var(--ink);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .bar-in {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font: 700 13px var(--mono);
+      white-space: nowrap;
+    }
+
+    .logo b {
+      background: var(--ink);
+      color: var(--win);
+      padding: 3px 6px;
+      font-family: var(--pix);
+      font-size: 9px;
+      line-height: 1.4;
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      margin-left: 8px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font: 500 13px var(--mono);
+      padding: 4px 10px;
+    }
+
+    .nav a:hover,
+    .nav a.on {
+      background: var(--ink);
+      color: var(--win);
+    }
+
+    .clk {
+      margin-left: auto;
+      font: 600 12px var(--mono);
+      background: var(--ink);
+      color: var(--amb);
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+
+    .menu-btn {
+      display: none;
+      margin-left: 8px;
+      background: var(--win);
+      border: 2px solid var(--ink);
+      padding: 3px 9px;
+      font: 700 12px var(--mono);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* layout */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .row {
+      display: grid;
+      gap: 24px;
+    }
+
+    .hero {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+
+    .trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* window */
+    .win {
+      background: var(--win);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      min-width: 0;
+    }
+
+    .tb {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+      border-bottom: 2px solid var(--ink);
+      background: repeating-linear-gradient(0deg,
+          var(--ink) 0 1px,
+          var(--win) 1px 3px);
+    }
+
+    .tb i {
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background: var(--win);
+      border: 2px solid var(--ink);
+    }
+
+    .tb span {
+      flex: 0 1 auto;
+      margin: 0 auto;
+      background: var(--win);
+      padding: 0 10px;
+      font: 700 12px/30px var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .bd {
+      padding: 18px;
+    }
+
+    .lbl {
+      font: 700 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mu);
+    }
+
+    /* crt */
+    .crt {
+      background: var(--crt);
+      color: var(--amb);
+      position: relative;
+    }
+
+    .crt .scr {
+      position: relative;
+      font: 400 20px/1.25 var(--crtf);
+      padding: 16px 18px;
+    }
+
+    .crt .scr::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.22) 0 1px,
+          transparent 1px 3px);
+    }
+
+    .term-out {
+      height: clamp(260px, 42vh, 380px);
+      overflow-y: auto;
+      word-break: break-word;
+      scrollbar-width: thin;
+      scrollbar-color: #5a4410 transparent;
+    }
+
+    .term-out p {
+      margin: 0 0 6px;
+    }
+
+    .term-out pre {
+      margin: 0 0 10px;
+      font: inherit;
+      white-space: pre-wrap;
+    }
+
+    .dim {
+      color: rgba(255, 176, 0, 0.65);
+    }
+
+    .hi {
+      color: var(--amb2);
+    }
+
+    .motto {
+      border: 1px solid rgba(255, 176, 0, 0.45);
+      background: rgba(255, 176, 0, 0.08);
+      padding: 4px 10px;
+      margin: 4px 0 10px;
+      color: var(--amb2);
+    }
+
+    .term-in {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      border-top: 1px solid rgba(255, 176, 0, 0.25);
+      padding: 10px 18px;
+      font: 400 20px var(--crtf);
+    }
+
+    .term-in input {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: 0;
+      color: var(--amb);
+      font: inherit;
+      caret-color: var(--amb);
+      outline: none;
+      padding: 0;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 18px 16px;
+      align-items: center;
+    }
+
+    .chips small {
+      font: 700 11px var(--mono);
+      color: rgba(255, 176, 0, 0.65);
+      letter-spacing: 0.08em;
+    }
+
+    .chip-c {
+      background: var(--crt);
+      border: 1px solid var(--amb);
+      color: var(--amb);
+      font: 400 18px var(--crtf);
+      padding: 2px 10px;
+      min-height: 32px;
+    }
+
+    .chip-c:hover {
+      background: var(--amb);
+      color: var(--crt);
+    }
+
+    /* sys info */
+    .kv {
+      border: 2px solid var(--ink);
+      background: #fff;
+    }
+
+    .kv div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-bottom: 2px solid var(--ink);
+      font: 500 13px var(--mono);
+    }
+
+    .kv div:last-child {
+      border-bottom: 0;
+    }
+
+    .kv dt {
+      color: var(--mu);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding-top: 2px;
+      flex: none;
+    }
+
+    .kv dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      min-height: 44px;
+      border: 2px solid var(--ink);
+      background: var(--win);
+      box-shadow: 3px 3px 0 var(--ink);
+      font: 700 12px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn.dk {
+      background: var(--ink);
+      color: var(--win);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn:hover {
+      background: var(--amb);
+      color: var(--ink);
+    }
+
+    /* projects */
+    .pgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .proj {
+      border: 2px solid var(--ink);
+      background: #fff;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ph {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+    }
+
+    .ph h3 {
+      margin: 0;
+      font: 700 20px/1.2 var(--mono);
+      letter-spacing: -0.01em;
+    }
+
+    .ph .lbl {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+    }
+
+    .stamp {
+      flex: none;
+      font: 700 10px var(--mono);
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border: 2px solid var(--red);
+      color: var(--red);
+      transform: rotate(-2deg);
+      white-space: nowrap;
+    }
+
+    .stamp.live {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--win);
+    }
+
+    .proj p {
+      margin: 0;
+    }
+
+    .proj ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .proj li {
+      margin-bottom: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .stats.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats div {
+      border: 1px solid var(--ink);
+      background: var(--card);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .stats b {
+      display: block;
+      font: 700 15px var(--mono);
+    }
+
+    .stats span {
+      font: 600 10px var(--mono);
+      color: var(--mu);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .diag {
+      border: 1px solid var(--ink);
+      background: var(--card);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font: 700 11px var(--mono);
+    }
+
+    .flow em {
+      font-style: normal;
+      background: #fff;
+      border: 1px solid var(--ink);
+      padding: 5px 8px;
+    }
+
+    .pbtns {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .pbtns .btn {
+      flex: 1;
+    }
+
+    /* security */
+    .box {
+      border: 2px solid var(--ink);
+      background: #fff;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .box:last-child {
+      margin-bottom: 0;
+    }
+
+    .boxh {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font: 700 10px var(--mono);
+      background: var(--ink);
+      color: var(--win);
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .segh {
+      display: flex;
+      justify-content: space-between;
+      font: 600 13px var(--mono);
+      margin-top: 8px;
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(20, 1fr);
+      gap: 2px;
+      height: 12px;
+      margin: 4px 0 6px;
+      border: 1px solid var(--ink);
+      padding: 2px;
+    }
+
+    .seg i {
+      background: var(--dim);
+    }
+
+    .seg i.f {
+      background: var(--ink);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tags span {
+      font: 600 11px var(--mono);
+      border: 1px solid var(--ink);
+      background: var(--card);
+      padding: 3px 8px;
+    }
+
+    .tags.dk span {
+      background: var(--ink);
+      color: var(--win);
+    }
+
+    /* skills */
+    .sk {
+      margin-bottom: 16px;
+    }
+
+    .sk:last-child {
+      margin-bottom: 0;
+    }
+
+    .sk h4 {
+      margin: 0 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--ink);
+      font: 700 11px var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* awards printout */
+    .paper {
+      position: relative;
+      background: var(--paper);
+      margin: 12px;
+      padding: 0 26px;
+      background-image:
+        radial-gradient(circle at 9px 14px,
+          var(--win) 4px,
+          var(--ink) 4.5px,
+          var(--ink) 5px,
+          transparent 5.5px),
+        radial-gradient(circle at calc(100% - 9px) 14px,
+          var(--win) 4px,
+          var(--ink) 4.5px,
+          var(--ink) 5px,
+          transparent 5.5px);
+      background-size: 100% 28px;
+      background-repeat: repeat-y;
+      border-left: 1px dashed var(--ink);
+      border-right: 1px dashed var(--ink);
+    }
+
+    .aw {
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      font-family: var(--mono);
+    }
+
+    .aw:nth-child(odd) {
+      background: var(--band);
+    }
+
+    .aw:last-child {
+      border-bottom: 0;
+    }
+
+    .awh {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font: 700 13px var(--mono);
+    }
+
+    .awh small {
+      font-size: 10px;
+      color: var(--mu);
+      letter-spacing: 0.06em;
+    }
+
+    .aw strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .aw span {
+      font-size: 12px;
+      color: var(--mu);
+    }
+
+    .prn {
+      display: flex;
+      justify-content: space-between;
+      font: 600 10px var(--mono);
+      color: var(--mu);
+      padding: 0 14px 12px;
+      letter-spacing: 0.06em;
+    }
+
+    /* contact */
+    .cgrid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .cc {
+      border: 1px solid rgba(255, 176, 0, 0.35);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .cc small {
+      font: 700 11px var(--mono);
+      letter-spacing: 0.08em;
+      color: rgba(255, 176, 0, 0.65);
+    }
+
+    .cc a.v {
+      font: 400 20px/1.2 var(--crtf);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .cc a.v:hover {
+      color: var(--amb2);
+      text-decoration: underline;
+    }
+
+    .cbtn {
+      margin-top: auto;
+      background: var(--crt);
+      border: 1px solid var(--amb);
+      color: var(--amb);
+      font: 400 18px var(--crtf);
+      padding: 4px 8px;
+      text-align: center;
+      text-decoration: none;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cbtn:hover {
+      background: var(--amb);
+      color: var(--crt);
+    }
+
+    .cfoot {
+      font: 400 17px var(--crtf);
+      color: rgba(255, 176, 0, 0.7);
+    }
+
+    .cur {
+      display: inline-block;
+      width: 0.55em;
+      height: 1em;
+      background: var(--amb);
+      vertical-align: -2px;
+      animation: bl 1.1s steps(1) infinite;
+    }
+
+    @keyframes bl {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    footer {
+      text-align: center;
+      font: 600 11px var(--mono);
+      letter-spacing: 0.1em;
+      color: var(--mu);
+      padding: 8px 16px 32px;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--amb);
+      font: 600 13px var(--mono);
+      padding: 8px 14px;
+      border: 2px solid var(--amb);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .trio {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .trio>.win:last-child {
+        grid-column: 1/-1;
+      }
+
+      .cgrid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--win);
+        border-bottom: 2px solid var(--ink);
+        padding: 8px;
+        margin: 0;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav a {
+        padding: 12px;
+        font-size: 14px;
+        border-bottom: 1px solid var(--dim);
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .clk {
+        font-size: 11px;
+        padding: 4px 8px;
+      }
+
+      .pgrid,
+      .trio {
+        grid-template-columns: 1fr;
+      }
+
+      .trio>.win:last-child {
+        grid-column: auto;
+      }
+
+      .wrap {
+        padding: 16px 12px 32px;
+        gap: 20px;
+      }
+
+      .win {
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .bd {
+        padding: 14px;
+      }
+
+      .crt .scr {
+        font-size: 18px;
+        padding: 14px;
+      }
+
+      .term-in {
+        font-size: 18px;
+        padding: 10px 14px;
+      }
+
+      .chips {
+        padding: 0 14px 14px;
+      }
+
+      .term-out {
+        height: 300px;
+      }
+
+      .kv div {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .kv dd {
+        text-align: left;
+      }
+
+      .tb span {
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .cgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats div:last-child:nth-child(3) {
+        grid-column: 1/-1;
+      }
+
+      .logo .t {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="bar">
+    <div class="bar-in">
+      <a class="logo" href="#top"><b>KB</b><span class="t">KB OS 2026</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">
+        MENU
+      </button>
+      <nav class="nav" id="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#security">Security</a>
+        <a href="#skills">Skills</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="clk" id="clock" aria-label="Local time">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- HERO -->
+    <div class="row hero">
+      <section class="win crt" aria-label="Interactive terminal">
+        <div class="tb"><i></i><span>krrish@expert: ~</span><i></i></div>
+        <div class="scr">
+          <div class="term-out" id="out" aria-live="polite">
+            <p class="dim">
+              KB-OS shell v2.4 · type <span class="hi">help</span> or tap a
+              command
+            </p>
+            <p>$ whoami</p>
+            <p class="hi">Krrish Bhanushali</p>
+            <p>
+              B.Tech Computer Engineering, K.J. Somaiya College of
+              Engineering, Mumbai. Honours in Cyber Security &amp; Forensics ·
+              Class of 2028.
+            </p>
+            <p>$ cat motto.txt</p>
+            <div class="motto">
+              "I build backend systems, then try to break them."
+            </div>
+          </div>
+        </div>
+        <label class="term-in"><span>$</span><input id="cmd" type="text" autocomplete="off" autocapitalize="off"
+            spellcheck="false" enterkeyhint="go" aria-label="Type a command" /></label>
+        <div class="chips">
+          <small>RUN:</small>
+          <button class="chip-c" data-cmd="help">help</button>
+          <button class="chip-c" data-cmd="projects">projects</button>
+          <button class="chip-c" data-cmd="thm">thm</button>
+          <button class="chip-c" data-cmd="awards">awards</button>
+          <button class="chip-c" data-cmd="contact">contact</button>
+          <button class="chip-c" data-cmd="clear">clear</button>
+        </div>
+      </section>
+
+      <section class="win" aria-label="System info">
+        <div class="tb"><i></i><span>sys_info.dat</span><i></i></div>
+        <div class="bd">
+          <dl class="kv" style="margin: 0">
+            <div>
+              <dt>Program</dt>
+              <dd>B.Tech Computer Engineering</dd>
+            </div>
+            <div>
+              <dt>Honours</dt>
+              <dd>Cyber Security &amp; Forensics</dd>
+            </div>
+            <div>
+              <dt>College</dt>
+              <dd>K.J. Somaiya College of Engineering</dd>
+            </div>
+            <div>
+              <dt>CGPA</dt>
+              <dd>8.2 / 10</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>Cybersecurity</dd>
+            </div>
+            <div>
+              <dt>Now</dt>
+              <dd>Building ShadowAPI &amp; HoneyLens</dd>
+            </div>
+          </dl>
+          <div class="btns">
+            <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé.pdf</a>
+            <a class="btn dk" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROJECTS -->
+    <section class="win" id="projects">
+      <div class="tb"><i></i><span>catalog: projects</span><i></i></div>
+      <div class="bd">
+        <div class="pgrid">
+          <article class="proj">
+            <div class="ph">
+              <div>
+                <h3>ShadowAPI</h3>
+                <span class="lbl">Python · Security R&amp;D</span>
+              </div>
+              <span class="stamp">IN PROGRESS</span>
+            </div>
+            <p>
+              API attack-surface discovery and security analysis platform.
+              Finds undocumented ("shadow") APIs, detects drift between
+              expected and observed behavior, and scores each endpoint's risk.
+            </p>
+            <div class="diag">
+              <div class="lbl" style="margin-bottom: 4px">
+                Attack-surface map (concept)
+              </div>
+              <svg viewBox="0 0 220 130" width="220" height="130" role="img"
+                aria-label="Concept: app at the centre, documented endpoints on the inner ring, shadow endpoints on the outer dashed ring">
+                <circle cx="110" cy="65" r="56" fill="none" stroke="#c41e3a" stroke-width="2" stroke-dasharray="4 4" />
+                <circle cx="110" cy="65" r="34" fill="#fff" stroke="#111" stroke-width="2" />
+                <g fill="#111">
+                  <circle cx="110" cy="31" r="4" />
+                  <circle cx="144" cy="65" r="4" />
+                  <circle cx="110" cy="99" r="4" />
+                  <circle cx="76" cy="65" r="4" />
+                </g>
+                <g fill="#c41e3a">
+                  <circle cx="150" cy="25" r="5" />
+                  <circle cx="62" cy="108" r="5" />
+                  <circle cx="160" cy="98" r="5" />
+                </g>
+                <rect x="92" y="56" width="36" height="18" fill="#111" />
+                <text x="110" y="69" fill="#fff" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="700"
+                  text-anchor="middle">
+                  APP
+                </text>
+              </svg>
+              <div class="flow" style="margin-top: 4px">
+                <span>● documented</span><span style="color: #c41e3a">● shadow</span>
+              </div>
+            </div>
+            <div class="stats">
+              <div><b>Discovery</b><span>shadow APIs</span></div>
+              <div><b>Drift</b><span>detection</span></div>
+              <div><b>Risk</b><span>per endpoint</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="ph">
+              <div>
+                <h3>HoneyLens</h3>
+                <span class="lbl">Cowrie · Python · PostgreSQL · Grafana</span>
+              </div>
+              <span class="stamp">IN PROGRESS</span>
+            </div>
+            <p>
+              Cowrie SSH honeypot and threat-intelligence pipeline. Captures
+              attacker logins and commands, enriches and maps them to MITRE
+              ATT&amp;CK, and turns them into dashboards and shareable threat
+              intel.
+            </p>
+            <div class="diag">
+              <div class="flow">
+                <em>Capture</em>→<em>Enrich &amp; map</em>→<em>Report</em>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Sessionizing, GeoIP enrichment and ATT&amp;CK mapping in
+                Python
+              </li>
+              <li>PostgreSQL store feeding 5 Grafana dashboards</li>
+              <li>
+                Weekly HTML report with CSV, STIX and ATT&amp;CK Navigator
+                exports
+              </li>
+            </ul>
+            <div class="stats">
+              <div><b>5</b><span>dashboards</span></div>
+              <div><b>ATT&amp;CK</b><span>mapping</span></div>
+              <div><b>STIX</b><span>+ CSV export</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="ph">
+              <div>
+                <h3>GST Invoice Scanner</h3>
+                <span class="lbl">FastAPI · Groq Llama 3.3 70B · Neon</span>
+              </div>
+              <span class="stamp live">LIVE</span>
+            </div>
+            <p>
+              Reads PDF and image invoices with Llama 3.3 70B, extracts 15+
+              GST fields, runs 10+ compliance and fraud checks, and grades
+              each invoice A to F from a 0–100 health score.
+            </p>
+            <ul>
+              <li>
+                GSTIN validation, qty × rate = amount checks, CGST/SGST/IGST
+                rules
+              </li>
+              <li>
+                Duplicate detection and an approval workflow on PostgreSQL
+              </li>
+            </ul>
+            <div class="stats">
+              <div><b>15+</b><span>GST fields</span></div>
+              <div><b>10+</b><span>checks</span></div>
+              <div><b>A–F</b><span>grade</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://gst-invoice-scanner.vercel.app" target="_blank" rel="noopener">View live
+                ↗</a>
+              <a class="btn" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="ph">
+              <div>
+                <h3>Cineverse</h3>
+                <span class="lbl">Node.js · Express · PostgreSQL · Supabase</span>
+              </div>
+              <span class="stamp live">LIVE</span>
+            </div>
+            <p>
+              Movie discovery app over the TMDB catalog, with search, filter,
+              sort, pagination and trending endpoints, built for speed.
+            </p>
+            <ul>
+              <li>Supabase connection pooling on AWS ap-south-1</li>
+              <li>Debounced search and poster caching</li>
+            </ul>
+            <div class="stats">
+              <div><b>8</b><span>REST endpoints</span></div>
+              <div><b>500K+</b><span>titles</span></div>
+              <div><b>98/100</b><span>Lighthouse</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://cineverse040406.vercel.app" target="_blank" rel="noopener">View live ↗</a>
+              <a class="btn" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY / SKILLS / AWARDS -->
+    <div class="row trio">
+      <section class="win" id="security">
+        <div class="tb"><i></i><span>sys_mon: security</span><i></i></div>
+        <div class="bd">
+          <div class="box" style="text-align: center">
+            <div class="boxh">
+              <span class="lbl" style="color: var(--ink)">TryHackMe rank</span><span class="tag">TOP 15%</span>
+            </div>
+            <svg viewBox="0 0 160 92" width="190" height="110" role="img"
+              aria-label="Gauge: top 15 percent globally, target top 1 percent">
+              <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#ede2ce" stroke-width="12" />
+              <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#111" stroke-width="12" pathLength="100"
+                stroke-dasharray="85 100" />
+              <line x1="80" y1="80" x2="127" y2="46" stroke="#c41e3a" stroke-width="3" />
+              <circle cx="80" cy="80" r="6" fill="#111" />
+              <text x="20" y="91" font-family="IBM Plex Mono,monospace" font-size="7" fill="#5a524b"
+                text-anchor="middle">
+                0
+              </text>
+              <text x="140" y="91" font-family="IBM Plex Mono,monospace" font-size="7" fill="#5a524b"
+                text-anchor="middle">
+                TOP
+              </text>
+            </svg>
+            <div class="lbl">Target: top 1% worldwide</div>
+          </div>
+          <div class="box">
+            <span class="lbl" style="color: var(--ink)">Learning paths</span>
+            <div class="segh"><span>Pre Security</span><span>100%</span></div>
+            <div class="seg" id="seg1"></div>
+            <div class="segh">
+              <span>Cyber Security 101</span><span>~50%</span>
+            </div>
+            <div class="seg" id="seg2"></div>
+          </div>
+          <div class="box">
+            <div class="boxh">
+              <span class="lbl" style="color: var(--ink)">TJCTF 2026</span><span class="tag">429th / 1,000+</span>
+            </div>
+            <p class="lbl" style="margin: 0 0 8px">Team VRCHAMPION</p>
+            <div class="tags">
+              <span>cryptography</span><span>web exploitation</span><span>reverse
+                engineering</span><span>forensics</span>
+            </div>
+          </div>
+          <div class="box">
+            <span class="lbl" style="color: var(--ink); display: block; margin-bottom: 8px">Toolkit</span>
+            <div class="tags dk">
+              <span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
+                Imager</span><span>Nmap</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="win" id="skills">
+        <div class="tb"><i></i><span>ctrl_panel: skills</span><i></i></div>
+        <div class="bd">
+          <div class="sk">
+            <h4>Languages &amp; frameworks</h4>
+            <div class="tags">
+              <span>C++</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>FastAPI</span><span>Express</span><span>Next.js</span><span>React</span><span>Tailwind
+                CSS</span><span>HTML/CSS</span>
+            </div>
+          </div>
+          <div class="sk">
+            <h4>Databases</h4>
+            <div class="tags">
+              <span>PostgreSQL</span><span>Supabase</span><span>Neon</span>
+            </div>
+          </div>
+          <div class="sk">
+            <h4>Security &amp; forensics</h4>
+            <div class="tags">
+              <span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
+                Imager</span><span>Nmap</span><span>Cowrie</span>
+            </div>
+          </div>
+          <div class="sk">
+            <h4>Tools &amp; cloud</h4>
+            <div class="tags">
+              <span>Git/GitHub</span><span>AWS</span><span>Vercel</span><span>Netlify</span><span>GitHub
+                Pages</span><span>Grafana</span><span>Power BI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="win" id="awards">
+        <div class="tb"><i></i><span>printer: awards.prn</span><i></i></div>
+        <div class="paper">
+          <div class="aw">
+            <div class="awh"><span>[1ST PLACE]</span><small>2026</small></div>
+            <strong>FTC Algo Trade Competition</strong><span>Designed and backtested a trading strategy run under live
+              market conditions.</span>
+          </div>
+          <div class="aw">
+            <div class="awh"><span>[GOLD]</span><small>2026</small></div>
+            <strong>WorldQuant Brain</strong><span>5,000+ alpha points across multiple asset classes.</span>
+          </div>
+          <div class="aw">
+            <div class="awh"><span>[TOP 15%]</span><small>GLOBAL</small></div>
+            <strong>TryHackMe</strong><span>Climbing toward the top 1%.</span>
+          </div>
+          <div class="aw">
+            <div class="awh"><span>[429TH]</span><small>2026</small></div>
+            <strong>TJCTF 2026 · Team VRCHAMPION</strong><span>Out of 1,000+ participants.</span>
+          </div>
+        </div>
+        <div class="prn">
+          <span>EPSON FX-80</span><span>PAGE 1 OF 1</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="win crt" id="contact">
+      <div class="tb"><i></i><span>sh: contact.sh</span><i></i></div>
+      <div class="scr">
+        <p style="margin: 0">$ cat contact.txt</p>
+        <div class="cgrid">
+          <div class="cc">
+            <small>EMAIL</small><a class="v"
+              href="mailto:krrishbhanushali26@gmail.com">krrishbhanushali26@gmail.com</a><button class="cbtn"
+              data-copy="krrishbhanushali26@gmail.com">
+              [copy]
+            </button>
+          </div>
+          <div class="cc">
+            <small>LINKEDIN</small><a class="v" href="https://www.linkedin.com/in/krrish-bhanushali-8470a0321"
+              target="_blank" rel="noopener">in/krrish-bhanushali</a><a class="cbtn"
+              href="https://www.linkedin.com/in/krrish-bhanushali-8470a0321" target="_blank" rel="noopener">[open ↗]</a>
+          </div>
+          <div class="cc">
+            <small>GITHUB</small><a class="v" href="https://github.com/VRCHAMPION" target="_blank"
+              rel="noopener">github.com/VRCHAMPION</a><a class="cbtn" href="https://github.com/VRCHAMPION"
+              target="_blank" rel="noopener">[open ↗]</a>
+          </div>
+          <div class="cc">
+            <small>RÉSUMÉ</small><a class="v" href="resume.pdf" target="_blank" rel="noopener">resume.pdf</a><a
+              class="cbtn" href="resume.pdf" download>[download]</a>
+          </div>
+        </div>
+        <p class="cfoot" style="margin: 0">
+          Mumbai, India (IST) · open to security &amp; backend internships
+        </p>
+        <p style="margin: 6px 0 0">
+          $ exit <span class="cur" aria-hidden="true"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Krrish Bhanushali · Mumbai · *** end of transmission ***</footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      // clock
+      var clk = document.getElementById("clock");
+      function tick() {
+        var d = new Date();
+        clk.textContent = d.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // mobile menu
+      var mb = document.getElementById("menuBtn"),
+        nav = document.getElementById("nav");
+      mb.addEventListener("click", function () {
+        var o = nav.classList.toggle("open");
+        mb.setAttribute("aria-expanded", o);
+        mb.textContent = o ? "CLOSE" : "MENU";
+      });
+      nav.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          nav.classList.remove("open");
+          mb.setAttribute("aria-expanded", "false");
+          mb.textContent = "MENU";
+        }
+      });
+
+      // active nav
+      var links = nav.querySelectorAll("a");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                links.forEach(function (a) {
+                  a.classList.toggle(
+                    "on",
+                    a.getAttribute("href") === "#" + e.target.id,
+                  );
+                });
+              }
+            });
+          },
+          { rootMargin: "-40% 0px -55% 0px" },
+        );
+        ["projects", "security", "skills", "awards", "contact"].forEach(
+          function (id) {
+            io.observe(document.getElementById(id));
+          },
+        );
+      }
+
+      // segmented bars
+      function seg(id, n) {
+        var el = document.getElementById(id),
+          h = "";
+        for (var i = 0; i < 20; i++)
+          h += '<i class="' + (i < n ? "f" : "") + '"></i>';
+        el.innerHTML = h;
+      }
+      seg("seg1", 20);
+      seg("seg2", 10);
+
+      // toast + copy
+      var toast = document.getElementById("toast"),
+        tt;
+      function say(m) {
+        toast.textContent = m;
+        toast.classList.add("show");
+        clearTimeout(tt);
+        tt = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1800);
+      }
+      document.querySelectorAll("[data-copy]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var v = b.getAttribute("data-copy");
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(v).then(
+              function () {
+                b.textContent = "[copied]";
+                say("Email copied");
+                setTimeout(function () {
+                  b.textContent = "[copy]";
+                }, 1600);
+              },
+              function () {
+                say(v);
+              },
+            );
+          } else say(v);
+        });
+      });
+
+      // terminal
+      var out = document.getElementById("out"),
+        inp = document.getElementById("cmd"),
+        hist = [],
+        hi = 0;
+      var C = {
+        help: "commands:\n  whoami    who this is\n  projects  what I have built\n  thm       TryHackMe stats\n  awards    competition results\n  skills    tech stack\n  contact   how to reach me\n  resume    open my résumé\n  clear     clear the screen",
+        whoami:
+          "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
+        projects:
+          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] GST Scanner  AI invoice compliance checker (live)\n[4] Cineverse    movie discovery over 500K+ titles (live)",
+        thm: "TryHackMe: top 15% globally, aiming for top 1%\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
+        awards:
+          "1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (5,000+ alpha points)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION",
+        skills:
+          "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Wireshark, NetworkMiner, Autopsy, FTK Imager, Nmap\ncloud: Git, AWS, Vercel, Netlify, Grafana, Power BI",
+        contact:
+          "email     krrishbhanushali26@gmail.com\nlinkedin  linkedin.com/in/krrish-bhanushali-8470a0321\ngithub    github.com/VRCHAMPION",
+      };
+      var JUMP = {
+        projects: "projects",
+        thm: "security",
+        awards: "awards",
+        skills: "skills",
+        contact: "contact",
+      };
+      function line(cls, txt, tag) {
+        var e = document.createElement(tag || "p");
+        if (cls) e.className = cls;
+        e.textContent = txt;
+        out.appendChild(e);
+      }
+      function run(raw) {
+        var t = raw.trim(),
+          w = t.split(/\s+/)[0].toLowerCase();
+        if (w === "clear") {
+          out.innerHTML = "";
+          return;
+        }
+        line("", "$ " + raw);
+        if (!t) return;
+        hist.push(t);
+        hi = hist.length;
+        if (w === "resume") {
+          line("dim", "opening resume.pdf…");
+          window.open("resume.pdf", "_blank", "noopener");
+        } else if (Object.prototype.hasOwnProperty.call(C, w)) {
+          line("", C[w], "pre");
+        } else line("dim", w + ': command not found. try "help"');
+        out.scrollTop = out.scrollHeight;
+      }
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          run(inp.value);
+          inp.value = "";
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (hi > 0) inp.value = hist[--hi];
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          hi = Math.min(hi + 1, hist.length);
+          inp.value = hist[hi] || "";
+        } else if (e.key === "Tab" && inp.value) {
+          var m = Object.keys(C)
+            .concat(["clear", "resume"])
+            .filter(function (k) {
+              return k.indexOf(inp.value.toLowerCase()) === 0;
+            });
+          if (m.length === 1) {
+            e.preventDefault();
+            inp.value = m[0];
+          }
+        }
+      });
+      document.querySelectorAll("[data-cmd]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          run(b.getAttribute("data-cmd"));
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>
