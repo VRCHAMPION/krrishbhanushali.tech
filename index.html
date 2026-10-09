@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-o3AVPhCkCLzoKW4UZQRBrCEIvisnYslC90wJttyinZI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://github-contributions-api.jogruber.de https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ey5U4xAZmuxnI/fJ0saX/DT/14+zbb87S3UFg5jStWg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -831,12 +831,6 @@
     .other { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 20px; padding: 10px 14px; border: 1px dashed var(--line); font: 500 13px var(--mono); }
     .other a { color: var(--amb); text-decoration: none; }
     .other a:hover { text-decoration: underline; }
-    .heat { margin-top: 20px; border: 2px solid var(--line); background: var(--crt); padding: 12px 14px; }
-    .heath { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    .heath .lbl { color: rgba(51,255,102,.7); text-transform: none; letter-spacing: .02em; }
-    .heatg { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: #1f5a2e transparent; direction: rtl; }
-    .heatg i { width: 10px; height: 10px; background: #13221a; direction: ltr; }
-    .heatg i.l1 { background: #145a2a; } .heatg i.l2 { background: #1d8f3e; } .heatg i.l3 { background: #27c752; } .heatg i.l4 { background: var(--amb); box-shadow: 0 0 4px var(--amb); }
     .kbtn { margin-left: auto; background: var(--crt); color: var(--amb); border: 1px solid var(--line); font: 600 12px var(--mono); padding: 4px 8px; }
     .kbtn:hover { border-color: var(--amb); }
     .kbtn + .clk { margin-left: 0; }
@@ -1238,10 +1232,6 @@
           <a href="https://cineverse040406.vercel.app" target="_blank" rel="noopener">[live ↗]</a>
           <a href="https://github.com/VRCHAMPION/CINEVERSE" target="_blank" rel="noopener">[code]</a>
         </div>
-        <div class="heat" id="heat" aria-label="GitHub contributions over the last year">
-          <div class="heath"><span class="lbl">$ git log --since="1 year" · github.com/VRCHAMPION</span><span class="lbl" id="heatTotal">loading…</span></div>
-          <div class="heatg" id="heatGrid"></div>
-        </div>
       </div>
     </section>
 
@@ -1620,17 +1610,6 @@
       fetch("https://gst-invoice-scanner.vercel.app/", { mode: "no-cors", cache: "no-store", signal: to.signal })
         .then(function () { gs.innerHTML = '<i class="dot"></i>ONLINE'; gs.title = "Responded just now"; })
         .catch(function () { gs.innerHTML = '<i class="dot"></i>UNREACHABLE'; gs.classList.add("down"); });
-
-      // ---- GitHub heatmap
-      var hg = document.getElementById("heatGrid"), ht = document.getElementById("heatTotal");
-      fetch("https://github-contributions-api.jogruber.de/v4/VRCHAMPION?y=last").then(function (r) { return r.json(); }).then(function (j) {
-        var c = j.contributions || [], pad = c.length ? new Date(c[0].date + "T00:00:00").getDay() : 0, h = "";
-        for (var p = 0; p < pad; p++) h += '<i style="visibility:hidden"></i>';
-        c.forEach(function (d) { h += '<i class="l' + d.level + '" title="' + d.count + " on " + d.date + '"></i>'; });
-        hg.innerHTML = h;
-        var tot = j.total && (j.total.lastYear != null ? j.total.lastYear : 0);
-        ht.textContent = tot + " contributions · last 12 months";
-      }).catch(function () { ht.textContent = "offline"; });
 
       // ---- command palette (Ctrl/Cmd+K)
       var pal = document.getElementById("pal"), pin = document.getElementById("palIn"), pl = document.getElementById("palList"), sel = 0, cur = [];
