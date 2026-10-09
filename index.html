@@ -9,16 +9,24 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Krrish Bhanushali | Workstation 2026" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-o3AVPhCkCLzoKW4UZQRBrCEIvisnYslC90wJttyinZI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://github-contributions-api.jogruber.de https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://krrishbhanushali.tech/" />
+  <meta property="og:url" content="https://krrishbhanushali.tech/" />
+  <meta property="og:title" content="Krrish Bhanushali | Cybersecurity" />
+  <meta property="og:image" content="https://krrishbhanushali.tech/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:description"
-    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, GST Invoice Scanner, Cineverse." />
-  <meta name="twitter:card" content="summary" />
+    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, GST Invoice Scanner." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://krrishbhanushali.tech/og.png" />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f0c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2333ff66' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Press+Start+2P&family=VT323&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap"
     rel="stylesheet" />
   <style>
     :root {
@@ -38,9 +46,9 @@
       --band: #142017;
       color-scheme: dark;
       --crtf: "VT323", monospace;
-      --pix: "Press Start 2P", monospace;
+      --pix: "VT323", monospace;
       --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     *,
@@ -120,8 +128,8 @@
       color: var(--crt);
       padding: 3px 6px;
       font-family: var(--pix);
-      font-size: 9px;
-      line-height: 1.4;
+      font-size: 17px;
+      line-height: 1;
     }
 
     .nav {
@@ -814,6 +822,43 @@
       opacity: 1;
     }
 
+    /* additions */
+    .proj.wide { grid-column: 1 / -1; }
+    .stamp .dot, .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 6px currentColor; animation: pl 1.6s ease-in-out infinite; }
+    .stamp.down { border-color: var(--red); color: var(--red); }
+    .stamp .dot.amber { animation: none; box-shadow: none; }
+    @keyframes pl { 50% { opacity: .35; } }
+    .other { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 20px; padding: 10px 14px; border: 1px dashed var(--line); font: 500 13px var(--mono); }
+    .other a { color: var(--amb); text-decoration: none; }
+    .other a:hover { text-decoration: underline; }
+    .heat { margin-top: 20px; border: 2px solid var(--line); background: var(--crt); padding: 12px 14px; }
+    .heath { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .heath .lbl { color: rgba(51,255,102,.7); text-transform: none; letter-spacing: .02em; }
+    .heatg { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 10px); grid-auto-columns: 10px; gap: 3px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: #1f5a2e transparent; direction: rtl; }
+    .heatg i { width: 10px; height: 10px; background: #13221a; direction: ltr; }
+    .heatg i.l1 { background: #145a2a; } .heatg i.l2 { background: #1d8f3e; } .heatg i.l3 { background: #27c752; } .heatg i.l4 { background: var(--amb); box-shadow: 0 0 4px var(--amb); }
+    .kbtn { margin-left: auto; background: var(--crt); color: var(--amb); border: 1px solid var(--line); font: 600 12px var(--mono); padding: 4px 8px; }
+    .kbtn:hover { border-color: var(--amb); }
+    .kbtn + .clk { margin-left: 0; }
+    kbd { font: 600 10px var(--mono); border: 1px solid var(--line); padding: 0 4px; }
+    .boot { position: fixed; inset: 0; z-index: 50; background: var(--crt); color: var(--amb); font: 400 20px/1.3 var(--crtf); padding: 24px; display: none; flex-direction: column; justify-content: space-between; }
+    .boot.on { display: flex; }
+    .boot.off { opacity: 0; transition: opacity .25s; }
+    .boot pre { margin: 0; font: inherit; white-space: pre-wrap; }
+    .boot small { font: 600 11px var(--mono); color: rgba(51,255,102,.6); letter-spacing: .08em; text-transform: uppercase; }
+    .pal { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: flex; align-items: flex-start; justify-content: center; padding: 12vh 12px 12px; }
+    .pal[hidden] { display: none; }
+    .palw { width: 100%; max-width: 520px; background: var(--win); border: 2px solid var(--amb); box-shadow: 6px 6px 0 var(--sh); }
+    .palin { display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-bottom: 2px solid var(--line); font: 400 20px var(--crtf); color: var(--amb); }
+    .palin input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: var(--amb); font: inherit; caret-color: var(--amb); }
+    .palin input::placeholder { color: rgba(51,255,102,.4); }
+    #palList { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow-y: auto; }
+    #palList li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 10px; font: 500 13px var(--mono); cursor: pointer; }
+    #palList li small { color: var(--mu); }
+    #palList li.sel { background: var(--amb); color: var(--crt); }
+    #palList li.sel small { color: var(--crt); }
+    .palf { display: flex; gap: 14px; padding: 8px 14px; border-top: 2px solid var(--line); font: 600 10px var(--mono); color: var(--mu); letter-spacing: .06em; text-transform: uppercase; }
+
     /* responsive */
     @media (max-width: 1024px) {
       .hero {
@@ -859,6 +904,14 @@
 
       .menu-btn {
         display: block;
+      }
+
+      .kbtn {
+        display: none;
+      }
+
+      .menu-btn {
+        margin-left: auto;
       }
 
       .clk {
@@ -962,6 +1015,7 @@
         <a href="#awards">Awards</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button class="kbtn" id="palBtn" aria-label="Open command palette">⌘K</button>
       <span class="clk" id="clock" aria-label="Local time">--:--:--</span>
     </div>
   </header>
@@ -999,6 +1053,7 @@
           <button class="chip-c" data-cmd="thm">thm</button>
           <button class="chip-c" data-cmd="awards">awards</button>
           <button class="chip-c" data-cmd="contact">contact</button>
+          <button class="chip-c" data-cmd="sudo hire-me">sudo hire-me</button>
           <button class="chip-c" data-cmd="clear">clear</button>
         </div>
       </section>
@@ -1051,7 +1106,7 @@
                 <h3>ShadowAPI</h3>
                 <span class="lbl">Python · Security R&amp;D</span>
               </div>
-              <span class="stamp">IN PROGRESS</span>
+              <span class="stamp"><i class="dot amber"></i>IN PROGRESS</span>
             </div>
             <p>
               API attack-surface discovery and security analysis platform.
@@ -1103,7 +1158,7 @@
                 <h3>HoneyLens</h3>
                 <span class="lbl">Cowrie · Python · PostgreSQL · Grafana</span>
               </div>
-              <span class="stamp">IN PROGRESS</span>
+              <span class="stamp"><i class="dot amber"></i>IN PROGRESS</span>
             </div>
             <p>
               Cowrie SSH honeypot and threat-intelligence pipeline. Captures
@@ -1137,18 +1192,18 @@
             </div>
           </article>
 
-          <article class="proj">
+          <article class="proj wide">
             <div class="ph">
               <div>
                 <h3>GST Invoice Scanner</h3>
                 <span class="lbl">FastAPI · Groq gpt-oss-120b · Supabase</span>
               </div>
-              <span class="stamp live">LIVE</span>
+              <span class="stamp live" id="gstStat"><i class="dot"></i>CHECKING</span>
             </div>
             <p>
               Reads PDF and image invoices with Tesseract OCR and Groq's
-              gpt-oss-120b, extracts 11 GST fields, runs 10+ compliance and
-              fraud checks, and grades each invoice A to F from a 0–100
+              gpt-oss-120b, extracts 15+ GST fields, runs 10+ compliance
+              validation checks, and grades each invoice A to F from a 0–100
               health score.
             </p>
             <ul>
@@ -1165,7 +1220,7 @@
               </li>
             </ul>
             <div class="stats">
-              <div><b>11</b><span>GST fields</span></div>
+              <div><b>15+</b><span>GST fields</span></div>
               <div><b>10+</b><span>checks</span></div>
               <div><b>A–F</b><span>grade</span></div>
             </div>
@@ -1176,32 +1231,16 @@
             </div>
           </article>
 
-          <article class="proj">
-            <div class="ph">
-              <div>
-                <h3>Cineverse</h3>
-                <span class="lbl">Node.js · Express · PostgreSQL · Supabase</span>
-              </div>
-              <span class="stamp live">LIVE</span>
-            </div>
-            <p>
-              Movie discovery app over the TMDB catalog, with search, filter,
-              sort, pagination and trending endpoints, built for speed.
-            </p>
-            <ul>
-              <li>Supabase connection pooling on AWS ap-south-1</li>
-              <li>Debounced search and poster caching</li>
-            </ul>
-            <div class="stats">
-              <div><b>8</b><span>REST endpoints</span></div>
-              <div><b>500K+</b><span>titles</span></div>
-              <div><b>98/100</b><span>Lighthouse</span></div>
-            </div>
-            <div class="pbtns">
-              <a class="btn dk" href="https://cineverse040406.vercel.app" target="_blank" rel="noopener">View live ↗</a>
-              <a class="btn" href="https://github.com/VRCHAMPION/CINEVERSE" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
+        </div>
+        <div class="other">
+          <span class="lbl">other builds</span>
+          <span><b>Cineverse</b> · movie discovery over the TMDB catalog (Node.js, Express, PostgreSQL)</span>
+          <a href="https://cineverse040406.vercel.app" target="_blank" rel="noopener">[live ↗]</a>
+          <a href="https://github.com/VRCHAMPION/CINEVERSE" target="_blank" rel="noopener">[code]</a>
+        </div>
+        <div class="heat" id="heat" aria-label="GitHub contributions over the last year">
+          <div class="heath"><span class="lbl">$ git log --since="1 year" · github.com/VRCHAMPION</span><span class="lbl" id="heatTotal">loading…</span></div>
+          <div class="heatg" id="heatGrid"></div>
         </div>
       </div>
     </section>
@@ -1216,7 +1255,7 @@
               <span class="lbl" style="color: var(--ink)">TryHackMe rank</span><span class="tag">TOP 15%</span>
             </div>
             <svg viewBox="0 0 160 92" width="190" height="110" role="img"
-              aria-label="Gauge: top 15 percent globally, target top 1 percent">
+              aria-label="Gauge: top 15 percent globally">
               <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#223024" stroke-width="12" />
               <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#33ff66" stroke-width="12" pathLength="100"
                 stroke-dasharray="85 100" />
@@ -1231,7 +1270,7 @@
                 TOP
               </text>
             </svg>
-            <div class="lbl">Target: top 1% worldwide</div>
+            <div class="lbl">Global rank percentile</div>
           </div>
           <div class="box">
             <span class="lbl" style="color: var(--ink)">Learning paths</span>
@@ -1255,8 +1294,8 @@
           <div class="box">
             <span class="lbl" style="color: var(--ink); display: block; margin-bottom: 8px">Toolkit</span>
             <div class="tags dk">
-              <span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
-                Imager</span><span>Nmap</span>
+              <span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
+                Imager</span><span>Linux</span>
             </div>
           </div>
         </div>
@@ -1281,14 +1320,14 @@
           <div class="sk">
             <h4>Security &amp; forensics</h4>
             <div class="tags">
-              <span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
-                Imager</span><span>Nmap</span><span>Cowrie</span>
+              <span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
+                Imager</span><span>Cowrie</span><span>MITRE ATT&amp;CK</span>
             </div>
           </div>
           <div class="sk">
             <h4>Tools &amp; cloud</h4>
             <div class="tags">
-              <span>Git/GitHub</span><span>AWS</span><span>Vercel</span><span>Netlify</span><span>GitHub
+              <span>Linux</span><span>Git/GitHub</span><span>Docker</span><span>AWS</span><span>Vercel</span><span>Netlify</span><span>GitHub
                 Pages</span><span>Grafana</span><span>Power BI</span>
             </div>
           </div>
@@ -1304,12 +1343,12 @@
               market conditions.</span>
           </div>
           <div class="aw">
-            <div class="awh"><span>[GOLD]</span><small>2026</small></div>
+            <div class="awh"><span>[SILVER]</span><small>2026</small></div>
             <strong>WorldQuant Brain</strong><span>5,000+ alpha points across multiple asset classes.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[TOP 15%]</span><small>GLOBAL</small></div>
-            <strong>TryHackMe</strong><span>Climbing toward the top 1%.</span>
+            <strong>TryHackMe</strong><span>Pre Security complete; working through Cyber Security 101.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[429TH]</span><small>2026</small></div>
@@ -1360,8 +1399,16 @@
     </section>
   </main>
 
-  <footer>Krrish Bhanushali · Mumbai · *** end of transmission ***</footer>
+  <footer>Krrish Bhanushali · Mumbai · <span id="uptime">uptime --</span> · <span id="visits">visitors --</span> · press <kbd>Ctrl</kbd>+<kbd>K</kbd><br>*** end of transmission ***</footer>
   <div class="toast" id="toast" role="status"></div>
+  <div class="boot" id="boot" aria-hidden="true"><pre id="bootTxt"></pre><small>press any key to skip</small></div>
+  <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palw">
+      <label class="palin"><span>&gt;</span><input id="palIn" type="text" autocomplete="off" spellcheck="false" placeholder="jump to… (projects, resume, thm)" aria-label="Search commands" /></label>
+      <ul id="palList" role="listbox"></ul>
+      <div class="palf"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1467,16 +1514,23 @@
         hist = [],
         hi = 0;
       var C = {
-        help: "commands:\n  whoami    who this is\n  projects  what I have built\n  thm       TryHackMe stats\n  awards    competition results\n  skills    tech stack\n  contact   how to reach me\n  resume    open my résumé\n  clear     clear the screen",
+        help: "commands:\n  whoami    who this is\n  ls        list files\n  projects  what I have built\n  thm       TryHackMe stats\n  awards    competition results\n  skills    tech stack\n  contact   how to reach me\n  resume    open my résumé\n  sudo hire-me\n  clear     clear the screen\ntip: Ctrl+K opens the command palette",
         whoami:
           "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
         projects:
-          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] GST Scanner  AI invoice compliance checker (live)\n[4] Cineverse    movie discovery over 500K+ titles (live)",
-        thm: "TryHackMe: top 15% globally, aiming for top 1%\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
+          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] GST Scanner  AI invoice compliance checker (live)\n    + Cineverse  movie discovery app (side build)",
+        thm: "TryHackMe: top 15% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
         awards:
-          "1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (5,000+ alpha points)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION",
+          "1st    FTC Algo Trade Competition 2026\nSilver WorldQuant Brain (5,000+ alpha points)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION",
         skills:
-          "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Wireshark, NetworkMiner, Autopsy, FTK Imager, Nmap\ncloud: Git, AWS, Vercel, Netlify, Grafana, Power BI",
+          "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
+        ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
+        "ls projects": "shadowapi/  honeylens/  gst-invoice-scanner/  cineverse/",
+        "cat motto.txt": '"I build backend systems, then try to break them."',
+        "cat resume": "opening resume.pdf…",
+        "sudo hire-me": "[sudo] password for recruiter: ********\naccess granted.\n> open to cybersecurity & backend internships\n> email krrishbhanushali26@gmail.com  (or type: contact)",
+        sudo: "usage: sudo hire-me",
+        uptime: "",
         contact:
           "email     krrishbhanushali26@gmail.com\nlinkedin  linkedin.com/in/krrish-bhanushali-8470a0321\ngithub    github.com/VRCHAMPION",
       };
@@ -1495,7 +1549,8 @@
       }
       function run(raw) {
         var t = raw.trim(),
-          w = t.split(/\s+/)[0].toLowerCase();
+          full = t.toLowerCase().replace(/\s+/g, " "),
+          w = Object.prototype.hasOwnProperty.call(C, full) ? full : t.split(/\s+/)[0].toLowerCase();
         if (w === "clear") {
           out.innerHTML = "";
           return;
@@ -1504,7 +1559,9 @@
         if (!t) return;
         hist.push(t);
         hi = hist.length;
-        if (w === "resume") {
+        if (w === "uptime") {
+          line("", "up " + upStr() + " · load avg 0.42 0.37 0.31");
+        } else if (w === "resume" || w === "cat resume") {
           line("dim", "opening resume.pdf…");
           window.open("resume.pdf", "_blank", "noopener");
         } else if (Object.prototype.hasOwnProperty.call(C, w)) {
@@ -1540,6 +1597,91 @@
           run(b.getAttribute("data-cmd"));
         });
       });
+      // ---- uptime (since site launch)
+      var LAUNCH = new Date("2026-10-08T00:00:00+05:30");
+      function upStr() {
+        var ms = Date.now() - LAUNCH, d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+        return d + "d " + h + "h " + m + "m";
+      }
+      var upEl = document.getElementById("uptime");
+      function upd() { upEl.textContent = "uptime " + upStr(); }
+      upd(); setInterval(upd, 60000);
+
+      // ---- visitor counter (once per browser session)
+      var vEl = document.getElementById("visits");
+      var vKey = "kb_counted", vUrl = "https://abacus.jasoncameron.dev/" + (sessionStorage.getItem(vKey) ? "get" : "hit") + "/krrishbhanushali-tech/visits";
+      fetch(vUrl).then(function (r) { return r.json(); }).then(function (j) {
+        if (typeof j.value === "number") { vEl.textContent = "visitors " + j.value.toLocaleString(); sessionStorage.setItem(vKey, "1"); }
+      }).catch(function () { vEl.textContent = "visitors n/a"; });
+
+      // ---- live status light for GST app
+      var gs = document.getElementById("gstStat");
+      var to = new AbortController(); setTimeout(function () { to.abort(); }, 8000);
+      fetch("https://gst-invoice-scanner.vercel.app/", { mode: "no-cors", cache: "no-store", signal: to.signal })
+        .then(function () { gs.innerHTML = '<i class="dot"></i>ONLINE'; gs.title = "Responded just now"; })
+        .catch(function () { gs.innerHTML = '<i class="dot"></i>UNREACHABLE'; gs.classList.add("down"); });
+
+      // ---- GitHub heatmap
+      var hg = document.getElementById("heatGrid"), ht = document.getElementById("heatTotal");
+      fetch("https://github-contributions-api.jogruber.de/v4/VRCHAMPION?y=last").then(function (r) { return r.json(); }).then(function (j) {
+        var c = j.contributions || [], pad = c.length ? new Date(c[0].date + "T00:00:00").getDay() : 0, h = "";
+        for (var p = 0; p < pad; p++) h += '<i style="visibility:hidden"></i>';
+        c.forEach(function (d) { h += '<i class="l' + d.level + '" title="' + d.count + " on " + d.date + '"></i>'; });
+        hg.innerHTML = h;
+        var tot = j.total && (j.total.lastYear != null ? j.total.lastYear : 0);
+        ht.textContent = tot + " contributions · last 12 months";
+      }).catch(function () { ht.textContent = "offline"; });
+
+      // ---- command palette (Ctrl/Cmd+K)
+      var pal = document.getElementById("pal"), pin = document.getElementById("palIn"), pl = document.getElementById("palList"), sel = 0, cur = [];
+      function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }; }
+      function op(u) { return function () { window.open(u, "_blank", "noopener"); }; }
+      var ITEMS = [
+        ["projects", "jump", go("projects")], ["security / thm", "jump", go("security")], ["skills", "jump", go("skills")],
+        ["awards", "jump", go("awards")], ["contact", "jump", go("contact")], ["resume.pdf", "open", op("resume.pdf")],
+        ["github", "open", op("https://github.com/VRCHAMPION")], ["linkedin", "open", op("https://www.linkedin.com/in/krrish-bhanushali-8470a0321")],
+        ["gst invoice scanner", "live", op("https://gst-invoice-scanner.vercel.app")], ["honeylens repo", "open", op("https://github.com/VRCHAMPION/honeylens")],
+        ["email me", "mail", function () { location.href = "mailto:krrishbhanushali26@gmail.com"; }],
+        ["sudo hire-me", "run", function () { go("top")(); run("sudo hire-me"); }]
+      ];
+      function draw() {
+        var q = pin.value.trim().toLowerCase();
+        cur = ITEMS.filter(function (i) { return !q || i[0].indexOf(q) > -1; });
+        sel = Math.min(sel, Math.max(cur.length - 1, 0));
+        pl.innerHTML = cur.length ? "" : '<li><span>no match</span></li>';
+        cur.forEach(function (i, k) {
+          var li = document.createElement("li"); li.setAttribute("role", "option");
+          if (k === sel) li.className = "sel";
+          li.innerHTML = "<span></span><small></small>"; li.firstChild.textContent = i[0]; li.lastChild.textContent = i[1];
+          li.addEventListener("click", function () { closeP(); i[2](); });
+          pl.appendChild(li);
+        });
+      }
+      function openP() { pal.hidden = false; pin.value = ""; sel = 0; draw(); pin.focus(); }
+      function closeP() { pal.hidden = true; }
+      document.getElementById("palBtn").addEventListener("click", openP);
+      pal.addEventListener("click", function (e) { if (e.target === pal) closeP(); });
+      pin.addEventListener("input", function () { sel = 0; draw(); });
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? openP() : closeP(); return; }
+        if (pal.hidden) return;
+        if (e.key === "Escape") closeP();
+        else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % (cur.length || 1); draw(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + cur.length) % (cur.length || 1); draw(); }
+        else if (e.key === "Enter" && cur[sel]) { e.preventDefault(); var f = cur[sel][2]; closeP(); f(); }
+      });
+
+      // ---- boot sequence (first visit per session, skippable)
+      var boot = document.getElementById("boot"), bt = document.getElementById("bootTxt");
+      var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!rm && !sessionStorage.getItem("kb_booted")) {
+        sessionStorage.setItem("kb_booted", "1");
+        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] started honeylens.service", "[ OK ] started shadowapi.service (dev)", "[ OK ] reached target portfolio.target", "", "krrish@expert login: guest"];
+        boot.classList.add("on"); var k = 0, done = false;
+        function end() { if (done) return; done = true; boot.classList.add("off"); setTimeout(function () { boot.classList.remove("on", "off"); }, 260); }
+        (function nx() { if (done) return; if (k < L.length) { bt.textContent += L[k++] + "\n"; setTimeout(nx, 130); } else setTimeout(end, 250); })();
+        ["keydown", "click", "touchstart"].forEach(function (ev) { boot.addEventListener(ev, end); document.addEventListener(ev, end, { once: true }); });
+      }
     })();
   </script>
 </body>
