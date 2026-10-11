@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ey5U4xAZmuxnI/fJ0saX/DT/14+zbb87S3UFg5jStWg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bSm63LKpiEaPapeafQdqR4/He7ZXn8MVI6GlvhFc0MM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -710,6 +710,30 @@
       color: var(--mu);
     }
 
+    .aw-img {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .aw-img > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .aw-img img {
+      display: block;
+      width: 64px;
+      height: 80px;
+      object-fit: contain;
+      transition: transform 0.2s;
+    }
+
+    .aw-img a:hover img,
+    .aw-img a:focus-visible img {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
     .prn {
       display: flex;
       justify-content: space-between;
@@ -1327,6 +1351,13 @@
       <section class="win" id="awards">
         <div class="tb"><i></i><span>printer: awards.prn</span><i></i></div>
         <div class="paper">
+          <div class="aw aw-img">
+            <a href="swoc-badge.webp" target="_blank" rel="noopener" aria-label="View SWOC Season 7 contributor badge"><img src="swoc-badge.webp" alt="Social Winter of Code Season 7 contributor badge for @VRCHAMPION" width="64" height="80" loading="lazy" /></a>
+            <div>
+              <div class="awh"><span>[CONTRIBUTOR]</span><small>2026</small></div>
+              <strong>Social Winter of Code · Season 7</strong><span>Selected as an open-source contributor.</span>
+            </div>
+          </div>
           <div class="aw">
             <div class="awh"><span>[1ST PLACE]</span><small>2026</small></div>
             <strong>FTC Algo Trade Competition</strong><span>Designed and backtested a trading strategy run under live
@@ -1511,7 +1542,7 @@
           "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] GST Scanner  AI invoice compliance checker (live)\n    + Cineverse  movie discovery app (side build)",
         thm: "TryHackMe: top 15% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
         awards:
-          "1st    FTC Algo Trade Competition 2026\nSilver WorldQuant Brain (5,000+ alpha points)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION",
+          "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nSilver WorldQuant Brain (5,000+ alpha points)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION",
         skills:
           "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
         ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
