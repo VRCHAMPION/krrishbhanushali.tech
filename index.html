@@ -710,28 +710,63 @@
       color: var(--mu);
     }
 
-    .aw-img {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .aw-img > div {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .aw-img img {
+    .awb {
+      all: unset;
+      cursor: pointer;
       display: block;
-      width: 64px;
-      height: 80px;
-      object-fit: contain;
-      transition: transform 0.2s;
+      font: 700 14px var(--mono);
+      margin-top: 2px;
+      width: fit-content;
+      border-bottom: 1px dashed var(--mu);
     }
 
-    .aw-img a:hover img,
-    .aw-img a:focus-visible img {
-      transform: rotate(-4deg) scale(1.06);
+    .awb:hover,
+    .awb:focus-visible {
+      color: var(--amb);
+      border-bottom: 1px solid var(--amb);
+    }
+
+    .aw .awb small {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--mu);
+      margin-left: 8px;
+    }
+
+    .badgepop {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      width: min(86vw, 380px);
+      overflow: visible;
+    }
+
+    .badgepop::backdrop {
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(3px);
+    }
+
+    .badgepop img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+    }
+
+    .badgepop .x {
+      all: unset;
+      cursor: pointer;
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--amb);
+      border: 1px solid var(--line);
+      font: 700 18px/32px var(--mono);
+      text-align: center;
     }
 
     .prn {
@@ -1351,12 +1386,9 @@
       <section class="win" id="awards">
         <div class="tb"><i></i><span>printer: awards.prn</span><i></i></div>
         <div class="paper">
-          <div class="aw aw-img">
-            <a href="swoc-badge.webp" target="_blank" rel="noopener" aria-label="View SWOC Season 7 contributor badge"><img src="swoc-badge.webp" alt="Social Winter of Code Season 7 contributor badge for @VRCHAMPION" width="64" height="80" loading="lazy" /></a>
-            <div>
-              <div class="awh"><span>[CONTRIBUTOR]</span><small>2026</small></div>
-              <strong>Social Winter of Code · Season 7</strong><span>Selected as an open-source contributor.</span>
-            </div>
+          <div class="aw">
+            <div class="awh"><span>[CONTRIBUTOR]</span><small>2026</small></div>
+            <button class="awb" type="button" popovertarget="swocBadge">Social Winter of Code · Season 7<small>[view badge]</small></button><span>Selected as an open-source contributor.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[1ST PLACE]</span><small>2026</small></div>
@@ -1421,6 +1453,10 @@
   </main>
 
   <footer>Krrish Bhanushali · Mumbai · <span id="uptime">uptime --</span> · <span id="visits">visitors --</span> · press <kbd>Ctrl</kbd>+<kbd>K</kbd><br>*** end of transmission ***</footer>
+  <div class="badgepop" id="swocBadge" popover>
+    <button class="x" type="button" popovertarget="swocBadge" popovertargetaction="hide" aria-label="Close badge">×</button>
+    <img src="swoc-badge.webp" alt="Social Winter of Code Season 7 contributor badge for @VRCHAMPION" width="480" height="600" loading="lazy" />
+  </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="boot" id="boot" aria-hidden="true"><pre id="bootTxt"></pre><small>press any key to skip</small></div>
   <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
