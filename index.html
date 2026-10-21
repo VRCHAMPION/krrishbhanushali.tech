@@ -769,6 +769,19 @@
       text-align: center;
     }
 
+    .badgepop.certpop {
+      width: min(92vw, 760px);
+    }
+
+    .certpop .pdf {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      font: 600 12px var(--mono);
+      color: var(--amb);
+      text-decoration: none;
+    }
+
     .prn {
       display: flex;
       justify-content: space-between;
@@ -1460,7 +1473,7 @@
           </div>
           <div class="aw">
             <div class="awh"><span>[GOLD]</span><small>OCT 2026</small></div>
-            <a class="awb" href="certs/worldquant-gold.pdf" target="_blank" rel="noopener">WorldQuant Brain · Gold Level<small>[view cert]</small></a><span>10,000+ alpha points in the WorldQuant Challenge.</span>
+            <button class="awb" type="button" popovertarget="cert-worldquant-gold">WorldQuant Brain · Gold Level<small>[view cert]</small></button><span>10,000+ alpha points in the WorldQuant Challenge.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[TOP 15%]</span><small>GLOBAL</small></div>
@@ -1472,19 +1485,19 @@
           </div>
           <div class="aw">
             <div class="awh"><span>[CERTIFIED]</span><small>SEP 2026</small></div>
-            <a class="awb" href="certs/aws-iam-intro.pdf" target="_blank" rel="noopener">AWS · Intro to IAM<small>[view cert]</small></a><span>AWS Training &amp; Certification: Identity and Access Management.</span>
+            <button class="awb" type="button" popovertarget="cert-aws-iam-intro">AWS · Intro to IAM<small>[view cert]</small></button><span>AWS Training &amp; Certification: Identity and Access Management.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[CERTIFIED]</span><small>OCT 2026</small></div>
-            <a class="awb" href="certs/thm-pre-security.pdf" target="_blank" rel="noopener">TryHackMe · Pre Security<small>[view cert]</small></a><span>Learning path, 19 hrs. ID THM-NTUSS4VZJ8.</span>
+            <button class="awb" type="button" popovertarget="cert-thm-pre-security">TryHackMe · Pre Security<small>[view cert]</small></button><span>Learning path, 19 hrs. ID THM-NTUSS4VZJ8.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[COMPLETED]</span><small>OCT 2026</small></div>
-            <a class="awb" href="certs/mastercard-cybersecurity.pdf" target="_blank" rel="noopener">Mastercard · Cybersecurity Job Simulation<small>[view cert]</small></a><span>Forage. Designed a phishing email simulation and interpreted its results; quiz 10/10.</span>
+            <button class="awb" type="button" popovertarget="cert-mastercard-cybersecurity">Mastercard · Cybersecurity Job Simulation<small>[view cert]</small></button><span>Forage. Designed a phishing email simulation and interpreted its results; quiz 10/10.</span>
           </div>
           <div class="aw">
             <div class="awh"><span>[COMPLETED]</span><small>OCT 2026</small></div>
-            <a class="awb" href="certs/deloitte-cyber.pdf" target="_blank" rel="noopener">Deloitte Australia · Cyber Job Simulation<small>[view cert]</small></a><span>Forage. Traced a client data breach through web activity logs to an automated internal API scraper; quiz 10/10.</span>
+            <button class="awb" type="button" popovertarget="cert-deloitte-cyber">Deloitte Australia · Cyber Job Simulation<small>[view cert]</small></button><span>Forage. Traced a client data breach through web activity logs to an automated internal API scraper; quiz 10/10.</span>
           </div>
         </div>
         <div class="prn">
@@ -1535,6 +1548,31 @@
   <div class="badgepop" id="swocBadge" popover>
     <button class="x" type="button" popovertarget="swocBadge" popovertargetaction="hide" aria-label="Close badge">×</button>
     <img src="swoc-badge.webp" alt="Social Winter of Code Season 7 contributor badge for @VRCHAMPION" width="480" height="600" loading="lazy" />
+  </div>
+  <div class="badgepop certpop" id="cert-worldquant-gold" popover>
+    <button class="x" type="button" popovertarget="cert-worldquant-gold" popovertargetaction="hide" aria-label="Close certificate">×</button>
+    <img src="certs/worldquant-gold.webp" alt="WorldQuant Brain · Gold Level certificate for Krrish Bhanushali" width="1400" height="788" loading="lazy" />
+    <a class="pdf" href="certs/worldquant-gold.pdf" target="_blank" rel="noopener">[open pdf ↗]</a>
+  </div>
+  <div class="badgepop certpop" id="cert-aws-iam-intro" popover>
+    <button class="x" type="button" popovertarget="cert-aws-iam-intro" popovertargetaction="hide" aria-label="Close certificate">×</button>
+    <img src="certs/aws-iam-intro.webp" alt="AWS · Intro to IAM certificate for Krrish Bhanushali" width="1400" height="1082" loading="lazy" />
+    <a class="pdf" href="certs/aws-iam-intro.pdf" target="_blank" rel="noopener">[open pdf ↗]</a>
+  </div>
+  <div class="badgepop certpop" id="cert-thm-pre-security" popover>
+    <button class="x" type="button" popovertarget="cert-thm-pre-security" popovertargetaction="hide" aria-label="Close certificate">×</button>
+    <img src="certs/thm-pre-security.webp" alt="TryHackMe · Pre Security certificate for Krrish Bhanushali" width="1400" height="992" loading="lazy" />
+    <a class="pdf" href="certs/thm-pre-security.pdf" target="_blank" rel="noopener">[open pdf ↗]</a>
+  </div>
+  <div class="badgepop certpop" id="cert-mastercard-cybersecurity" popover>
+    <button class="x" type="button" popovertarget="cert-mastercard-cybersecurity" popovertargetaction="hide" aria-label="Close certificate">×</button>
+    <img src="certs/mastercard-cybersecurity.webp" alt="Mastercard · Cybersecurity Job Simulation certificate for Krrish Bhanushali" width="1400" height="990" loading="lazy" />
+    <a class="pdf" href="certs/mastercard-cybersecurity.pdf" target="_blank" rel="noopener">[open pdf ↗]</a>
+  </div>
+  <div class="badgepop certpop" id="cert-deloitte-cyber" popover>
+    <button class="x" type="button" popovertarget="cert-deloitte-cyber" popovertargetaction="hide" aria-label="Close certificate">×</button>
+    <img src="certs/deloitte-cyber.webp" alt="Deloitte Australia · Cyber Job Simulation certificate for Krrish Bhanushali" width="1400" height="990" loading="lazy" />
+    <a class="pdf" href="certs/deloitte-cyber.pdf" target="_blank" rel="noopener">[open pdf ↗]</a>
   </div>
   <div class="toast" id="toast" role="status"></div>
   <div class="boot" id="boot" aria-hidden="true"><pre id="bootTxt"></pre><small>press any key to skip</small></div>
