@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-BxZ7+d5itx9MrTEn9O3Y6rzME8wM4SOgqLpWorVVB80='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5io4jfPCoSVw2QBvmjibfNfwq1HBu+aZAgQLia0+Dug='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -18,7 +18,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:description"
-    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, GST Invoice Scanner." />
+    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, FileForensics, GST Invoice Scanner." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://krrishbhanushali.tech/og.png" />
   <link rel="icon"
@@ -1248,6 +1248,45 @@
           <article class="proj wide">
             <div class="ph">
               <div>
+                <h3>FileForensics</h3>
+                <span class="lbl">Python · FastAPI · Vanilla JS · Docker</span>
+              </div>
+              <span class="stamp live"><i class="dot"></i>COMPLETE</span>
+            </div>
+            <p>
+              Drop in a file and get a static forensic triage report: what it
+              really is, whether its extension is lying, hashes, entropy,
+              strings and IOCs, EXIF/GPS, PDF and Office red flags, and
+              anything hidden after the end of the file, with a 0–100 risk
+              score tied to explained findings.
+            </p>
+            <ul>
+              <li>
+                Pure-Python magic-byte engine identifying 92 file types, plus
+                extension-spoofing, macro, remote-template and polyglot detection
+              </li>
+              <li>
+                Hardened for hostile uploads: in-memory only, streaming 15 MB
+                cap, zip-bomb guards, per-IP rate limit, strict CSP
+              </li>
+              <li>
+                413 tests at 93% branch coverage; CI runs ruff, pytest, bandit,
+                pip-audit and CodeQL
+              </li>
+            </ul>
+            <div class="stats">
+              <div><b>92</b><span>file types</span></div>
+              <div><b>5,560</b><span>fuzzed, 0 crashes</span></div>
+              <div><b>93%</b><span>coverage</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://github.com/VRCHAMPION/Fileforensics-" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj wide">
+            <div class="ph">
+              <div>
                 <h3>GST Invoice Scanner</h3>
                 <span class="lbl">FastAPI · Groq Llama 3.3 70B · Supabase</span>
               </div>
@@ -1615,14 +1654,14 @@
         whoami:
           "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
         projects:
-          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] GST Scanner  AI invoice compliance checker (live)\n[4] Cineverse    movie discovery over TMDB (live)",
+          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] FileForensics file triage + forensic report (complete)\n[4] GST Scanner  AI invoice compliance checker (live)\n[5] Cineverse    movie discovery over TMDB (live)",
         thm: "TryHackMe: top 15% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
         awards:
           "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
         skills:
           "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
         ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
-        "ls projects": "shadowapi/  honeylens/  gst-invoice-scanner/  cineverse/",
+        "ls projects": "shadowapi/  honeylens/  fileforensics/  gst-invoice-scanner/  cineverse/",
         "cat motto.txt": '"I build backend systems, then try to break them."',
         "cat resume": "opening resume.pdf…",
         "sudo hire-me": "[sudo] password for recruiter: ********\naccess granted.\n> open to cybersecurity & backend internships\n> email krrishbhanushali26@gmail.com  (or type: contact)",
@@ -1726,7 +1765,7 @@
         ["projects", "jump", go("projects")], ["security / thm", "jump", go("security")], ["skills", "jump", go("skills")],
         ["awards", "jump", go("awards")], ["contact", "jump", go("contact")], ["resume.pdf", "open", op("resume.pdf")],
         ["github", "open", op("https://github.com/VRCHAMPION")], ["linkedin", "open", op("https://www.linkedin.com/in/krrish-bhanushali-8470a0321")],
-        ["gst invoice scanner", "live", op("https://gst-invoice-scanner.vercel.app")], ["honeylens repo", "open", op("https://github.com/VRCHAMPION/honeylens")],
+        ["gst invoice scanner", "live", op("https://gst-invoice-scanner.vercel.app")], ["honeylens repo", "open", op("https://github.com/VRCHAMPION/honeylens")], ["fileforensics repo", "open", op("https://github.com/VRCHAMPION/Fileforensics-")],
         ["email me", "mail", function () { location.href = "mailto:krrishbhanushali26@gmail.com"; }],
         ["sudo hire-me", "run", function () { go("top")(); run("sudo hire-me"); }]
       ];
