@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5io4jfPCoSVw2QBvmjibfNfwq1HBu+aZAgQLia0+Dug='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9d9HBEjq6lf5lJa0mvNilkYSJun0ZceGEappM/bSKbo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -18,7 +18,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:description"
-    content="I build backend systems, then try to break them. ShadowAPI, HoneyLens, FileForensics, GST Invoice Scanner." />
+    content="I build backend systems, then try to break them. FileForensics, GST Invoice Scanner, HoneyLens, ShadowAPI." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://krrishbhanushali.tech/og.png" />
   <link rel="icon"
@@ -222,7 +222,8 @@
       background: var(--red);
     }
 
-    .tb span {
+    .tb span,
+    .tb h2 {
       flex: 0 1 auto;
       margin: 0 auto;
       background: transparent;
@@ -377,7 +378,7 @@
       color: var(--mu);
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 0.06em;
       padding-top: 2px;
       flex: none;
@@ -465,7 +466,7 @@
     .ph .lbl {
       display: block;
       margin-top: 4px;
-      font-size: 10px;
+      font-size: 12px;
     }
 
     .stamp {
@@ -694,7 +695,7 @@
     }
 
     .awh small {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--mu);
       letter-spacing: 0.06em;
     }
@@ -727,7 +728,7 @@
     }
 
     .aw .awb small {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 400;
       color: var(--mu);
       margin-left: 8px;
@@ -896,6 +897,12 @@
 
     /* additions */
     .proj.wide { grid-column: 1 / -1; }
+    .nm { font: inherit; font-size: 1.3em; font-weight: 700; margin: 0 0 6px; }
+    .ask { margin: 0 0 14px; padding: 8px 10px; border: 2px dashed var(--amb); color: var(--amb2); font: 700 13px/1.4 var(--mono); }
+    .ask b { color: var(--amb); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 6px; }
+    .btn.em { grid-column: 1 / -1; }
+    .next { margin: 16px 0 0; padding: 10px 12px; border: 2px dashed var(--line); font-size: 13px; line-height: 1.5; }
+    .next .stamp { margin-right: 8px; vertical-align: middle; }
     .stamp .dot, .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 6px currentColor; animation: pl 1.6s ease-in-out infinite; }
     .stamp.down { border-color: var(--red); color: var(--red); }
     .stamp .dot.amber { animation: none; box-shadow: none; }
@@ -981,7 +988,7 @@
       }
 
       .clk {
-        font-size: 11px;
+        font-size: 12px;
         padding: 4px 8px;
       }
 
@@ -1034,8 +1041,9 @@
         text-align: left;
       }
 
-      .tb span {
-        font-size: 11px;
+      .tb span,
+      .tb h2 {
+        font-size: 12px;
       }
     }
 
@@ -1090,7 +1098,7 @@
     <!-- HERO -->
     <div class="row hero">
       <section class="win crt" aria-label="Interactive terminal">
-        <div class="tb"><i></i><span>krrish@expert: ~</span><i></i></div>
+        <div class="tb"><i></i><span>krrish@kb: ~</span><i></i></div>
         <div class="scr">
           <div class="term-out" id="out" aria-live="polite">
             <p class="dim">
@@ -1098,7 +1106,7 @@
               command
             </p>
             <p>$ whoami</p>
-            <p class="hi">Krrish Bhanushali</p>
+            <h1 class="hi nm">Krrish Bhanushali</h1>
             <p>
               B.Tech Computer Engineering, K.J. Somaiya College of
               Engineering, Mumbai. Honours in Cyber Security &amp; Forensics ·
@@ -1127,6 +1135,7 @@
       <section class="win" aria-label="System info">
         <div class="tb"><i></i><span>sys_info.dat</span><i></i></div>
         <div class="bd">
+          <p class="ask"><b>Seeking</b> security &amp; backend internships</p>
           <dl class="kv" style="margin: 0">
             <div>
               <dt>Program</dt>
@@ -1154,6 +1163,7 @@
             </div>
           </dl>
           <div class="btns">
+            <a class="btn em" href="mailto:krrishbhanushali26@gmail.com">Email me</a>
             <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé.pdf</a>
             <a class="btn dk" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
           </div>
@@ -1163,100 +1173,9 @@
 
     <!-- PROJECTS -->
     <section class="win" id="projects">
-      <div class="tb"><i></i><span>catalog: projects</span><i></i></div>
+      <div class="tb"><i></i><h2>catalog: projects</h2><i></i></div>
       <div class="bd">
         <div class="pgrid">
-          <article class="proj">
-            <div class="ph">
-              <div>
-                <h3>ShadowAPI</h3>
-                <span class="lbl">Python · Security R&amp;D</span>
-              </div>
-              <span class="stamp"><i class="dot amber"></i>IN PROGRESS</span>
-            </div>
-            <p>
-              API attack-surface discovery and security analysis platform.
-              Finds undocumented ("shadow") APIs, detects drift between
-              expected and observed behavior, and scores each endpoint's risk.
-            </p>
-            <div class="diag">
-              <div class="lbl" style="margin-bottom: 4px">
-                Attack-surface map (concept)
-              </div>
-              <svg viewBox="0 0 220 130" width="220" height="130" role="img"
-                aria-label="Concept: app at the centre, documented endpoints on the inner ring, shadow endpoints on the outer dashed ring">
-                <circle cx="110" cy="65" r="56" fill="none" stroke="#ff5f56" stroke-width="2" stroke-dasharray="4 4" />
-                <circle cx="110" cy="65" r="34" fill="#172019" stroke="#33ff66" stroke-width="2" />
-                <g fill="#33ff66">
-                  <circle cx="110" cy="31" r="4" />
-                  <circle cx="144" cy="65" r="4" />
-                  <circle cx="110" cy="99" r="4" />
-                  <circle cx="76" cy="65" r="4" />
-                </g>
-                <g fill="#ff5f56">
-                  <circle cx="150" cy="25" r="5" />
-                  <circle cx="62" cy="108" r="5" />
-                  <circle cx="160" cy="98" r="5" />
-                </g>
-                <rect x="92" y="56" width="36" height="18" fill="#33ff66" />
-                <text x="110" y="69" fill="#050806" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="700"
-                  text-anchor="middle">
-                  APP
-                </text>
-              </svg>
-              <div class="flow" style="margin-top: 4px">
-                <span>● documented</span><span style="color: #ff5f56">● shadow</span>
-              </div>
-            </div>
-            <div class="stats">
-              <div><b>Discovery</b><span>shadow APIs</span></div>
-              <div><b>Drift</b><span>detection</span></div>
-              <div><b>Risk</b><span>per endpoint</span></div>
-            </div>
-            <div class="pbtns">
-              <a class="btn dk" href="https://github.com/VRCHAMPION" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
-
-          <article class="proj">
-            <div class="ph">
-              <div>
-                <h3>HoneyLens</h3>
-                <span class="lbl">Cowrie · Python · PostgreSQL · Grafana</span>
-              </div>
-              <span class="stamp"><i class="dot amber"></i>IN PROGRESS</span>
-            </div>
-            <p>
-              Cowrie SSH honeypot and threat-intelligence pipeline. Captures
-              attacker logins and commands, enriches and maps them to MITRE
-              ATT&amp;CK, and turns them into dashboards and shareable threat
-              intel.
-            </p>
-            <div class="diag">
-              <div class="flow">
-                <em>Capture</em>→<em>Enrich &amp; map</em>→<em>Report</em>
-              </div>
-            </div>
-            <ul>
-              <li>
-                Sessionizing, GeoIP enrichment and ATT&amp;CK mapping in
-                Python
-              </li>
-              <li>PostgreSQL store feeding 5 Grafana dashboards</li>
-              <li>
-                Weekly HTML report with CSV, STIX and ATT&amp;CK Navigator
-                exports
-              </li>
-            </ul>
-            <div class="stats">
-              <div><b>5</b><span>dashboards</span></div>
-              <div><b>ATT&amp;CK</b><span>mapping</span></div>
-              <div><b>STIX</b><span>+ CSV export</span></div>
-            </div>
-            <div class="pbtns">
-              <a class="btn dk" href="https://github.com/VRCHAMPION/honeylens" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </article>
 
           <article class="proj wide">
             <div class="ph">
@@ -1339,6 +1258,46 @@
           <article class="proj wide">
             <div class="ph">
               <div>
+                <h3>HoneyLens</h3>
+                <span class="lbl">Cowrie · Python · PostgreSQL · Grafana</span>
+              </div>
+              <span class="stamp"><i class="dot amber"></i>IN PROGRESS</span>
+            </div>
+            <p>
+              Cowrie SSH honeypot and threat-intelligence pipeline. Captures
+              attacker logins and commands, enriches and maps them to MITRE
+              ATT&amp;CK, and turns them into dashboards and shareable threat
+              intel.
+            </p>
+            <div class="diag">
+              <div class="flow">
+                <em>Capture</em>→<em>Enrich &amp; map</em>→<em>Report</em>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Sessionizing, GeoIP enrichment and ATT&amp;CK mapping in
+                Python
+              </li>
+              <li>PostgreSQL store feeding 5 Grafana dashboards</li>
+              <li>
+                Weekly HTML report with CSV, STIX and ATT&amp;CK Navigator
+                exports
+              </li>
+            </ul>
+            <div class="stats">
+              <div><b>5</b><span>dashboards</span></div>
+              <div><b>ATT&amp;CK</b><span>mapping</span></div>
+              <div><b>STIX</b><span>+ CSV export</span></div>
+            </div>
+            <div class="pbtns">
+              <a class="btn dk" href="https://github.com/VRCHAMPION/honeylens" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="proj wide">
+            <div class="ph">
+              <div>
                 <h3>Cineverse</h3>
                 <span class="lbl">Node.js · Express · PostgreSQL · Supabase · TMDB API</span>
               </div>
@@ -1367,13 +1326,14 @@
           </article>
 
         </div>
+        <p class="next"><span class="stamp"><i class="dot amber"></i>BUILDING NEXT</span><b>ShadowAPI</b>: API attack-surface discovery. Finds undocumented ("shadow") APIs, detects drift between expected and observed behaviour, and scores each endpoint's risk.</p>
       </div>
     </section>
 
     <!-- SECURITY / SKILLS / AWARDS -->
     <div class="row trio">
       <section class="win" id="security">
-        <div class="tb"><i></i><span>sys_mon: security</span><i></i></div>
+        <div class="tb"><i></i><h2>sys_mon: security</h2><i></i></div>
         <div class="bd">
           <div class="box" style="text-align: center">
             <div class="boxh">
@@ -1427,7 +1387,7 @@
       </section>
 
       <section class="win" id="skills">
-        <div class="tb"><i></i><span>ctrl_panel: skills</span><i></i></div>
+        <div class="tb"><i></i><h2>ctrl_panel: skills</h2><i></i></div>
         <div class="bd">
           <div class="sk">
             <h4>Languages &amp; frameworks</h4>
@@ -1460,7 +1420,7 @@
       </section>
 
       <section class="win" id="awards">
-        <div class="tb"><i></i><span>printer: awards.prn</span><i></i></div>
+        <div class="tb"><i></i><h2>printer: awards.prn</h2><i></i></div>
         <div class="paper">
           <div class="aw">
             <div class="awh"><span>[CONTRIBUTOR]</span><small>2026</small></div>
@@ -1508,7 +1468,7 @@
 
     <!-- CONTACT -->
     <section class="win crt" id="contact">
-      <div class="tb"><i></i><span>sh: contact.sh</span><i></i></div>
+      <div class="tb"><i></i><h2>sh: contact.sh</h2><i></i></div>
       <div class="scr">
         <p style="margin: 0">$ cat contact.txt</p>
         <div class="cgrid">
@@ -1692,7 +1652,7 @@
         whoami:
           "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
         projects:
-          "[1] ShadowAPI    API attack-surface discovery (in progress)\n[2] HoneyLens    SSH honeypot + threat intel (in progress)\n[3] FileForensics file triage + forensic report (complete)\n[4] GST Scanner  AI invoice compliance checker (live)\n[5] Cineverse    movie discovery over TMDB (live)",
+          "[1] FileForensics file triage + forensic report (complete)\n[2] GST Scanner  AI invoice compliance checker (live)\n[3] HoneyLens    SSH honeypot + threat intel (in progress)\n[4] Cineverse    movie discovery over TMDB (live)\nnext: ShadowAPI  API attack-surface discovery (building)",
         thm: "TryHackMe: top 15% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
         awards:
           "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
@@ -1839,7 +1799,7 @@
       var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!rm && !sessionStorage.getItem("kb_booted")) {
         sessionStorage.setItem("kb_booted", "1");
-        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] started honeylens.service", "[ OK ] started shadowapi.service (dev)", "[ OK ] reached target portfolio.target", "", "krrish@expert login: guest"];
+        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] started honeylens.service", "[ OK ] started shadowapi.service (dev)", "[ OK ] reached target portfolio.target", "", "krrish@kb login: guest"];
         boot.classList.add("on"); var k = 0, done = false;
         function end() { if (done) return; done = true; boot.classList.add("off"); setTimeout(function () { boot.classList.remove("on", "off"); }, 260); }
         (function nx() { if (done) return; if (k < L.length) { bt.textContent += L[k++] + "\n"; setTimeout(nx, 130); } else setTimeout(end, 250); })();
