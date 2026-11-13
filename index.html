@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4friodBT91QTYFGg4s3+9hG40rXhaGhN2y8cLOPIrqQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://gst-invoice-scanner.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ByJCjqIMtsy5VBGGe636RSr6QEKKZluswJzX29zsOAw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -23,12 +23,46 @@
   <meta name="twitter:image" content="https://krrishbhanushali.tech/og.png" />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f0c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%2333ff66' text-anchor='middle'%3EKB%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap"
-    rel="stylesheet" />
+
+  <link rel="preload" href="font-0.woff" as="font" type="font/woff" crossorigin />
+  <link rel="preload" href="font-4.woff" as="font" type="font/woff" crossorigin />
   <style>
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(font-0.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url(font-1.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url(font-2.woff) format('woff');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url(font-3.woff) format('woff');
+}
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url(font-4.woff) format('woff');
+}
+
     :root {
       --desk: #0b0f0c;
       --win: #111712;
@@ -37,7 +71,7 @@
       --ink: #b8c7b5;
       --line: #2e4a33;
       --sh: #000;
-      --mu: #7f917c;
+      --mu: #9aab97;
       --crt: #050806;
       --amb: #33ff66;
       --amb2: #a6ffbf;
@@ -641,7 +675,7 @@
       margin-bottom: 0;
     }
 
-    .sk h4 {
+    .sk h3 {
       margin: 0 0 8px;
       padding-bottom: 4px;
       border-bottom: 1px solid var(--line);
@@ -1073,10 +1107,26 @@
         transition: none !important;
       }
     }
+
+    .skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 10px 16px; background: var(--amb); color: var(--crt); transform: translateY(-150%); }
+    .skip:focus { transform: translateY(0); }
+    .intro { font: 400 15px/1.6 var(--sans); color: var(--ink); }
+    .intro a { color: var(--amb2); text-underline-offset: 3px; }
+    .crt .scr::after { opacity: .3; }
+    .term-out { height: auto; min-height: 270px; max-height: 380px; }
+    .project-output { margin: 20px 0; }
+    .project-output img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .project-output figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; }
+    .sample { flex-basis: 100%; border: 1px solid var(--line); padding: 10px 12px; }
+    .sample summary { cursor: pointer; color: var(--amb2); }
+    .pal button { margin: 8px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); }
+    .proj, #honeylens, #fileforensics { scroll-margin-top: 64px; }
+    @media(max-width: 640px) { .term-out { height: auto; min-height: 0; max-height: 440px; } .hero { gap: 16px; } .hero > section:nth-child(2) .kv div { padding: 6px 8px; } }
   </style>
 </head>
 
 <body>
+  <a class="skip" href="#top">Skip to content</a>
   <header class="bar">
     <div class="bar-in">
       <a class="logo" href="#top"><b>KB</b><span class="t">KB OS 2026</span></a>
@@ -1095,7 +1145,7 @@
     </div>
   </header>
 
-  <main class="wrap" id="top">
+  <main class="wrap" id="top" tabindex="-1">
     <!-- HERO -->
     <div class="row hero">
       <section class="win crt" aria-label="Interactive terminal">
@@ -1108,15 +1158,13 @@
             </p>
             <p>$ whoami</p>
             <h1 class="hi nm">Krrish Bhanushali</h1>
-            <p>
-              B.Tech Computer Engineering, K.J. Somaiya College of
-              Engineering, Mumbai. Honours in Cyber Security &amp; Forensics ·
-              Class of 2028.
-            </p>
+            <p class="intro">Computer Engineering student building backend systems and security tools. K.J. Somaiya · Class of 2028.</p>
             <p>$ cat motto.txt</p>
             <div class="motto">
               "I build backend systems, then try to break them."
             </div>
+            <p class="intro">Explore <a href="#honeylens">HoneyLens · 215K attacker sessions</a> or <a href="#fileforensics">FileForensics · static file triage</a>.</p>
+            <p class="intro"><a href="resume.pdf">Read my résumé ↗</a></p>
           </div>
         </div>
         <label class="term-in"><span>$</span><input id="cmd" type="text" autocomplete="off" autocapitalize="off"
@@ -1177,7 +1225,7 @@
       <div class="bd">
         <div class="pgrid">
 
-          <article class="proj wide">
+          <article class="proj wide" id="fileforensics">
             <div class="ph">
               <div>
                 <h3>FileForensics</h3>
@@ -1202,7 +1250,7 @@
                 cap, zip-bomb guards, per-IP rate limit, strict CSP
               </li>
               <li>
-                413 tests at 93% branch coverage; CI runs ruff, pytest, bandit,
+                413 tests at 93% line + branch coverage; CI runs ruff, pytest, bandit,
                 pip-audit and CodeQL
               </li>
             </ul>
@@ -1211,6 +1259,10 @@
               <div><b>5,560</b><span>fuzzed, 0 crashes</span></div>
               <div><b>93%</b><span>coverage</span></div>
             </div>
+            <figure class="project-output">
+              <a href="fileforensics.webp"><img src="fileforensics.webp" alt="FileForensics report showing a JPEG with an appended ZIP archive" width="1280" height="1190" loading="lazy" /></a>
+              <figcaption>A JPEG with an appended ZIP archive. The report explains the findings behind its risk score. <a href="https://github.com/VRCHAMPION/Fileforensics-#readme" target="_blank" rel="noopener">Read the analysis ↗</a></figcaption>
+            </figure>
             <div class="pbtns">
               <a class="btn dk" href="https://github.com/VRCHAMPION/Fileforensics-" target="_blank" rel="noopener">GitHub</a>
             </div>
@@ -1222,7 +1274,7 @@
                 <h3>GST Invoice Scanner</h3>
                 <span class="lbl">FastAPI · Groq gpt-oss-120b · Supabase</span>
               </div>
-              <span class="stamp live" id="gstStat"><i class="dot"></i>CHECKING</span>
+              <span class="stamp">PUBLIC DEMO</span>
             </div>
             <p>
               Reads PDF and image invoices with Tesseract OCR and Groq's
@@ -1249,13 +1301,14 @@
               <div><b>A–F</b><span>grade</span></div>
             </div>
             <div class="pbtns">
+              <details class="sample"><summary>Inspect a sample invoice result</summary><p>Illustrative invoice from the app’s public landing page. Health score 92/100 (A), taxable value ₹1,24,500, CGST ₹11,205, SGST ₹11,205, and calculated ITC ₹22,410. The health breakdown flags one line item for an ITC eligibility review.</p><p><a href="https://gst-invoice-scanner.vercel.app/#health" target="_blank" rel="noopener">Open the sample health breakdown ↗</a></p></details>
               <a class="btn dk" href="https://gst-invoice-scanner.vercel.app" target="_blank" rel="noopener">View live
                 ↗</a>
               <a class="btn" href="https://github.com/VRCHAMPION/gst_invoice_scanner" target="_blank" rel="noopener">GitHub</a>
             </div>
           </article>
 
-          <article class="proj wide">
+          <article class="proj wide" id="honeylens">
             <div class="ph">
               <div>
                 <h3>HoneyLens</h3>
@@ -1290,6 +1343,10 @@
               <div><b>~4,680</b><span>unique IPs</span></div>
               <div><b>2,626</b><span>commands captured</span></div>
             </div>
+            <figure class="project-output">
+              <a href="honeylens.webp"><img src="honeylens.webp" alt="HoneyLens SOC overview dashboard from the Azure honeypot deployment" width="1600" height="836" loading="lazy" /></a>
+              <figcaption>Azure deployment, 11 Oct–5 Nov 2026. Bots opening one session per password guess exposed a classification error. Counting attempts across sessions from the same IP fixed it. <a href="https://github.com/VRCHAMPION/honeylens#readme" target="_blank" rel="noopener">Explore findings and dashboards ↗</a></figcaption>
+            </figure>
             <div class="pbtns">
               <a class="btn dk" href="https://github.com/VRCHAMPION/honeylens" target="_blank" rel="noopener">GitHub</a>
             </div>
@@ -1337,14 +1394,14 @@
         <div class="bd">
           <div class="box" style="text-align: center">
             <div class="boxh">
-              <span class="lbl" style="color: var(--ink)">TryHackMe rank</span><span class="tag">TOP 15%</span>
+              <span class="lbl" style="color: var(--ink)">TryHackMe rank</span><a class="tag" href="https://tryhackme.com/p/krrishbhanushali26" target="_blank" rel="noopener">TOP 9% ↗</a>
             </div>
             <svg viewBox="0 0 160 92" width="190" height="110" role="img"
-              aria-label="Gauge: top 15 percent globally">
+              aria-label="Gauge: top 9 percent globally">
               <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#223024" stroke-width="12" />
               <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#33ff66" stroke-width="12" pathLength="100"
-                stroke-dasharray="85 100" />
-              <line x1="80" y1="80" x2="127" y2="46" stroke="#ff5f56" stroke-width="3" />
+                stroke-dasharray="91 100" />
+              <line x1="80" y1="80" x2="136" y2="64" stroke="#ff5f56" stroke-width="3" />
               <circle cx="80" cy="80" r="6" fill="#b8c7b5" />
               <text x="20" y="91" font-family="IBM Plex Mono,monospace" font-size="7" fill="#7f917c"
                 text-anchor="middle">
@@ -1355,7 +1412,7 @@
                 TOP
               </text>
             </svg>
-            <div class="lbl">Global rank percentile</div>
+            <div class="lbl">Global rank · checked 14 Nov 2026</div>
           </div>
           <div class="box">
             <span class="lbl" style="color: var(--ink)">Learning paths</span>
@@ -1390,27 +1447,27 @@
         <div class="tb"><i></i><h2>ctrl_panel: skills</h2><i></i></div>
         <div class="bd">
           <div class="sk">
-            <h4>Languages &amp; frameworks</h4>
+            <h3>Languages &amp; frameworks</h3>
             <div class="tags">
               <span>C++</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Node.js</span><span>FastAPI</span><span>Express</span><span>Next.js</span><span>React</span><span>Tailwind
                 CSS</span><span>HTML/CSS</span>
             </div>
           </div>
           <div class="sk">
-            <h4>Databases</h4>
+            <h3>Databases</h3>
             <div class="tags">
               <span>PostgreSQL</span><span>Supabase</span><span>Neon</span>
             </div>
           </div>
           <div class="sk">
-            <h4>Security &amp; forensics</h4>
+            <h3>Security &amp; forensics</h3>
             <div class="tags">
               <span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>NetworkMiner</span><span>Autopsy</span><span>FTK
                 Imager</span><span>Cowrie</span><span>MITRE ATT&amp;CK</span>
             </div>
           </div>
           <div class="sk">
-            <h4>Tools &amp; cloud</h4>
+            <h3>Tools &amp; cloud</h3>
             <div class="tags">
               <span>Linux</span><span>Git/GitHub</span><span>Docker</span><span>AWS</span><span>Vercel</span><span>Netlify</span><span>GitHub
                 Pages</span><span>Grafana</span><span>Power BI</span>
@@ -1436,7 +1493,7 @@
             <button class="awb" type="button" popovertarget="cert-worldquant-gold">WorldQuant Brain · Gold Level<small>[view cert]</small></button><span>10,000+ alpha points in the WorldQuant Challenge.</span>
           </div>
           <div class="aw">
-            <div class="awh"><span>[TOP 15%]</span><small>GLOBAL</small></div>
+            <div class="awh"><span>[TOP 9%]</span><small>GLOBAL</small></div>
             <strong>TryHackMe</strong><span>Pre Security complete; working through Cyber Security 101.</span>
           </div>
           <div class="aw">
@@ -1538,8 +1595,9 @@
   <div class="boot" id="boot" aria-hidden="true"><pre id="bootTxt"></pre><small>press any key to skip</small></div>
   <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
     <div class="palw">
-      <label class="palin"><span>&gt;</span><input id="palIn" type="text" autocomplete="off" spellcheck="false" placeholder="jump to… (projects, resume, thm)" aria-label="Search commands" /></label>
-      <ul id="palList" role="listbox"></ul>
+      <label class="palin"><span>&gt;</span><input id="palIn" type="text" autocomplete="off" spellcheck="false" placeholder="jump to… (projects, resume, thm)" aria-label="Search commands" role="combobox" aria-controls="palList" aria-expanded="true" aria-autocomplete="list" /></label>
+      <ul id="palList" role="listbox" aria-label="Matching commands"></ul>
+      <button id="palClose" type="button">Close command palette</button>
       <div class="palf"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div>
     </div>
   </div>
@@ -1653,9 +1711,9 @@
           "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
         projects:
           "[1] FileForensics file triage + forensic report (complete)\n[2] GST Scanner  AI invoice compliance checker (live)\n[3] HoneyLens    SSH honeypot + threat intel (complete)\n[4] Cineverse    movie discovery over TMDB (live)\nnext: ShadowAPI  API attack-surface discovery (building)",
-        thm: "TryHackMe: top 15% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
+        thm: "TryHackMe: top 9% globally\nPre Security       ████████████████████ 100%\nCyber Security 101 ██████████░░░░░░░░░░ ~50%",
         awards:
-          "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop15% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
+          "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop9% TryHackMe, global\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
         skills:
           "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
         ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
@@ -1748,13 +1806,6 @@
         if (typeof j.value === "number") { vEl.textContent = "visitors " + j.value.toLocaleString(); sessionStorage.setItem(vKey, "1"); }
       }).catch(function () { vEl.textContent = "visitors n/a"; });
 
-      // ---- live status light for GST app
-      var gs = document.getElementById("gstStat");
-      var to = new AbortController(); setTimeout(function () { to.abort(); }, 8000);
-      fetch("https://gst-invoice-scanner.vercel.app/", { mode: "no-cors", cache: "no-store", signal: to.signal })
-        .then(function () { gs.innerHTML = '<i class="dot"></i>ONLINE'; gs.title = "Responded just now"; })
-        .catch(function () { gs.innerHTML = '<i class="dot"></i>UNREACHABLE'; gs.classList.add("down"); });
-
       // ---- command palette (Ctrl/Cmd+K)
       var pal = document.getElementById("pal"), pin = document.getElementById("palIn"), pl = document.getElementById("palList"), sel = 0, cur = [];
       function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }; }
@@ -1774,24 +1825,51 @@
         pl.innerHTML = cur.length ? "" : '<li><span>no match</span></li>';
         cur.forEach(function (i, k) {
           var li = document.createElement("li"); li.setAttribute("role", "option");
+          li.id = "pal-option-" + k;
+          li.setAttribute("aria-selected", String(k === sel));
           if (k === sel) li.className = "sel";
           li.innerHTML = "<span></span><small></small>"; li.firstChild.textContent = i[0]; li.lastChild.textContent = i[1];
           li.addEventListener("click", function () { closeP(); i[2](); });
           pl.appendChild(li);
         });
+        if (cur.length) pin.setAttribute("aria-activedescendant", "pal-option-" + sel);
+        else pin.removeAttribute("aria-activedescendant");
       }
-      function openP() { pal.hidden = false; pin.value = ""; sel = 0; draw(); pin.focus(); }
-      function closeP() { pal.hidden = true; }
+      var paletteOpener;
+      var paletteClose = document.getElementById("palClose");
+      function openP() {
+        paletteOpener = document.activeElement;
+        pal.hidden = false;
+        pin.value = "";
+        sel = 0;
+        draw();
+        pin.focus();
+      }
+      function closeP() {
+        pal.hidden = true;
+        if (paletteOpener) paletteOpener.focus();
+      }
+      paletteClose.addEventListener("click", closeP);
       document.getElementById("palBtn").addEventListener("click", openP);
       pal.addEventListener("click", function (e) { if (e.target === pal) closeP(); });
       pin.addEventListener("input", function () { sel = 0; draw(); });
       document.addEventListener("keydown", function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? openP() : closeP(); return; }
         if (pal.hidden) return;
-        if (e.key === "Escape") closeP();
+        if (e.key === "Tab") {
+          e.preventDefault();
+          (document.activeElement === pin ? paletteClose : pin).focus();
+        }
+        else if (e.key === "Escape") { e.preventDefault(); closeP(); }
         else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % (cur.length || 1); draw(); }
         else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + cur.length) % (cur.length || 1); draw(); }
-        else if (e.key === "Enter" && cur[sel]) { e.preventDefault(); var f = cur[sel][2]; closeP(); f(); }
+        else if (e.key === "Enter" && document.activeElement === pin && cur[sel]) { e.preventDefault(); var f = cur[sel][2]; closeP(); f(); }
+      });
+
+      document.querySelectorAll("[popover]").forEach(function (popup) {
+        popup.addEventListener("toggle", function (event) {
+          if (event.newState === "open") popup.querySelector("button").focus();
+        });
       });
 
       // ---- boot sequence (first visit per session, skippable)
