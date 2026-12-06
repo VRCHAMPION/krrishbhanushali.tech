@@ -9,7 +9,7 @@
     content="Krrish Bhanushali, B.Tech Computer Engineering student at K.J. Somaiya College of Engineering, Mumbai, with Honours in Cyber Security & Forensics. Honeypots, threat intel and security tooling." />
   <meta name="theme-color" content="#0b0f0c" />
   <meta property="og:type" content="website" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ByJCjqIMtsy5VBGGe636RSr6QEKKZluswJzX29zsOAw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://abacus.jasoncameron.dev https://tryhackme.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://krrishbhanushali.tech/" />
   <meta property="og:url" content="https://krrishbhanushali.tech/" />
@@ -1392,36 +1392,27 @@
       <section class="win" id="security">
         <div class="tb"><i></i><h2>sys_mon: security</h2><i></i></div>
         <div class="bd">
-          <div class="box" style="text-align: center">
+          <div class="box" id="thm-stats">
             <div class="boxh">
-              <span class="lbl" style="color: var(--ink)">TryHackMe (previous rank)</span><a class="tag" href="https://tryhackme.com/p/krrishbhanushali26" target="_blank" rel="noopener">TOP 9% ↗</a>
+              <span class="lbl" style="color: var(--ink)">TryHackMe · public stats</span><a class="tag" id="thm-rank-tag" href="https://tryhackme.com/p/krrishbhanushali26" target="_blank" rel="noopener">PROFILE ↗</a>
             </div>
-            <svg viewBox="0 0 160 92" width="190" height="110" role="img"
-              aria-label="Gauge: top 9 percent globally">
-              <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#223024" stroke-width="12" />
-              <path d="M20 80A60 60 0 0 1 140 80" fill="none" stroke="#33ff66" stroke-width="12" pathLength="100"
-                stroke-dasharray="91 100" />
-              <line x1="80" y1="80" x2="136" y2="64" stroke="#ff5f56" stroke-width="3" />
-              <circle cx="80" cy="80" r="6" fill="#b8c7b5" />
-              <text x="20" y="91" font-family="IBM Plex Mono,monospace" font-size="7" fill="#7f917c"
-                text-anchor="middle">
-                0
-              </text>
-              <text x="140" y="91" font-family="IBM Plex Mono,monospace" font-size="7" fill="#7f917c"
-                text-anchor="middle">
-                TOP
-              </text>
-            </svg>
-            <div class="lbl">Global rank · checked 14 Nov 2026</div>
+            <div class="segh"><span>Global rank</span><span data-thm-stat="rank">—</span></div>
+            <div class="segh"><span>Completed rooms</span><span data-thm-stat="rooms">—</span></div>
+            <div class="segh"><span>Badges</span><span data-thm-stat="badges">—</span></div>
+            <div class="segh"><span>Current streak</span><span data-thm-stat="streak">—</span></div>
+            <div class="segh"><span>Points</span><span data-thm-stat="points">—</span></div>
+            <p class="lbl" id="thm-status" role="status" style="margin: 9px 0 0">Checking public profile…</p>
+            <p class="lbl" style="margin: 6px 0 0">Historical achievement: top 9% (14 Nov 2026).</p>
+            <noscript><p class="lbl">Open the TryHackMe profile to view current stats.</p></noscript>
           </div>
           <div class="box">
             <span class="lbl" style="color: var(--ink)">Learning paths</span>
             <div class="segh"><span>Pre Security</span><span>100%</span></div>
             <div class="seg" id="seg1"></div>
             <div class="segh">
-              <span>Cyber Security 101</span><span>~50%</span>
+              <span>Cyber Security 101</span><span>In progress</span>
             </div>
-            <div class="seg" id="seg2"></div>
+            <p class="lbl">Path percentage not independently verified.</p>
           </div>
           <div class="box">
             <div class="boxh">
@@ -1493,7 +1484,7 @@
             <button class="awb" type="button" popovertarget="cert-worldquant-gold">WorldQuant Brain · Gold Level<small>[view cert]</small></button><span>10,000+ alpha points in the WorldQuant Challenge.</span>
           </div>
           <div class="aw">
-            <div class="awh"><span>[TOP 9%]</span><small>GLOBAL</small></div>
+            <div class="awh"><span>[TOP 9%]</span><small>NOV 2026</small></div>
             <strong>TryHackMe</strong><span>Pre Security complete; working through Cyber Security 101 in preparation for SEC1, with current study focused on cryptography and password security.</span>
           </div>
           <div class="aw">
@@ -1602,289 +1593,7 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      // clock
-      var clk = document.getElementById("clock");
-      function tick() {
-        var d = new Date();
-        clk.textContent = d.toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        });
-      }
-      tick();
-      setInterval(tick, 1000);
-
-      // mobile menu
-      var mb = document.getElementById("menuBtn"),
-        nav = document.getElementById("nav");
-      mb.addEventListener("click", function () {
-        var o = nav.classList.toggle("open");
-        mb.setAttribute("aria-expanded", o);
-        mb.textContent = o ? "CLOSE" : "MENU";
-      });
-      nav.addEventListener("click", function (e) {
-        if (e.target.tagName === "A") {
-          nav.classList.remove("open");
-          mb.setAttribute("aria-expanded", "false");
-          mb.textContent = "MENU";
-        }
-      });
-
-      // active nav
-      var links = nav.querySelectorAll("a");
-      if ("IntersectionObserver" in window) {
-        var io = new IntersectionObserver(
-          function (es) {
-            es.forEach(function (e) {
-              if (e.isIntersecting) {
-                links.forEach(function (a) {
-                  a.classList.toggle(
-                    "on",
-                    a.getAttribute("href") === "#" + e.target.id,
-                  );
-                });
-              }
-            });
-          },
-          { rootMargin: "-40% 0px -55% 0px" },
-        );
-        ["projects", "security", "skills", "awards", "contact"].forEach(
-          function (id) {
-            io.observe(document.getElementById(id));
-          },
-        );
-      }
-
-      // segmented bars
-      function seg(id, n) {
-        var el = document.getElementById(id),
-          h = "";
-        for (var i = 0; i < 20; i++)
-          h += '<i class="' + (i < n ? "f" : "") + '"></i>';
-        el.innerHTML = h;
-      }
-      seg("seg1", 20);
-      seg("seg2", 10);
-
-      // toast + copy
-      var toast = document.getElementById("toast"),
-        tt;
-      function say(m) {
-        toast.textContent = m;
-        toast.classList.add("show");
-        clearTimeout(tt);
-        tt = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 1800);
-      }
-      document.querySelectorAll("[data-copy]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var v = b.getAttribute("data-copy");
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(v).then(
-              function () {
-                b.textContent = "[copied]";
-                say("Email copied");
-                setTimeout(function () {
-                  b.textContent = "[copy]";
-                }, 1600);
-              },
-              function () {
-                say(v);
-              },
-            );
-          } else say(v);
-        });
-      });
-
-      // terminal
-      var out = document.getElementById("out"),
-        inp = document.getElementById("cmd"),
-        hist = [],
-        hi = 0;
-      var C = {
-        help: "commands:\n  whoami    who this is\n  ls        list files\n  projects  what I have built\n  thm       TryHackMe stats\n  awards    competition results\n  skills    tech stack\n  contact   how to reach me\n  resume    open my résumé\n  sudo hire-me\n  clear     clear the screen\ntip: Ctrl+K opens the command palette",
-        whoami:
-          "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
-        projects:
-          "[1] FileForensics file triage + forensic report (complete)\n[2] GST Scanner  AI invoice compliance checker (live)\n[3] HoneyLens    SSH honeypot + threat intel (complete)\n[4] Cineverse    movie discovery over TMDB (live)\nnext: ShadowAPI  API attack-surface discovery (building)",
-        thm: "TryHackMe: previously recorded top 9% globally (not live)\nPre Security       ████████████████████ 100%\nCyber Security 101 In progress — preparing for SEC1\nCurrent focus: cryptography and password security\nProfile: https://tryhackme.com/p/krrishbhanushali26",
-        awards:
-          "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop9% TryHackMe, global (previously recorded)\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
-        skills:
-          "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
-        ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
-        "ls projects": "shadowapi/  honeylens/  fileforensics/  gst-invoice-scanner/  cineverse/",
-        "cat motto.txt": '"I build backend systems, then try to break them."',
-        "cat resume": "opening resume.pdf…",
-        "sudo hire-me": "[sudo] password for recruiter: ********\naccess granted.\n> email krrishbhanushali26@gmail.com  (or type: contact)",
-        sudo: "usage: sudo hire-me",
-        uptime: "",
-        contact:
-          "email     krrishbhanushali26@gmail.com\nlinkedin  linkedin.com/in/krrish-bhanushali-8470a0321\ngithub    github.com/VRCHAMPION",
-      };
-      var JUMP = {
-        projects: "projects",
-        thm: "security",
-        awards: "awards",
-        skills: "skills",
-        contact: "contact",
-      };
-      function line(cls, txt, tag) {
-        var e = document.createElement(tag || "p");
-        if (cls) e.className = cls;
-        e.textContent = txt;
-        out.appendChild(e);
-      }
-      function run(raw) {
-        var t = raw.trim(),
-          full = t.toLowerCase().replace(/\s+/g, " "),
-          w = Object.prototype.hasOwnProperty.call(C, full) ? full : t.split(/\s+/)[0].toLowerCase();
-        if (w === "clear") {
-          out.innerHTML = "";
-          return;
-        }
-        line("", "$ " + raw);
-        if (!t) return;
-        hist.push(t);
-        hi = hist.length;
-        if (w === "uptime") {
-          line("", "up " + upStr() + " · load avg 0.42 0.37 0.31");
-        } else if (w === "resume" || w === "cat resume") {
-          line("dim", "opening resume.pdf…");
-          window.open("resume.pdf", "_blank", "noopener");
-        } else if (Object.prototype.hasOwnProperty.call(C, w)) {
-          line("", C[w], "pre");
-        } else line("dim", w + ': command not found. try "help"');
-        out.scrollTop = out.scrollHeight;
-      }
-      inp.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") {
-          run(inp.value);
-          inp.value = "";
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          if (hi > 0) inp.value = hist[--hi];
-        } else if (e.key === "ArrowDown") {
-          e.preventDefault();
-          hi = Math.min(hi + 1, hist.length);
-          inp.value = hist[hi] || "";
-        } else if (e.key === "Tab" && inp.value) {
-          var m = Object.keys(C)
-            .concat(["clear", "resume"])
-            .filter(function (k) {
-              return k.indexOf(inp.value.toLowerCase()) === 0;
-            });
-          if (m.length === 1) {
-            e.preventDefault();
-            inp.value = m[0];
-          }
-        }
-      });
-      document.querySelectorAll("[data-cmd]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          run(b.getAttribute("data-cmd"));
-        });
-      });
-      // ---- uptime (since site launch)
-      var LAUNCH = new Date("2026-10-08T00:00:00+05:30");
-      function upStr() {
-        var ms = Date.now() - LAUNCH, d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
-        return d + "d " + h + "h " + m + "m";
-      }
-      var upEl = document.getElementById("uptime");
-      function upd() { upEl.textContent = "uptime " + upStr(); }
-      upd(); setInterval(upd, 60000);
-
-      // ---- visitor counter (once per browser session)
-      var vEl = document.getElementById("visits");
-      var vKey = "kb_counted", vUrl = "https://abacus.jasoncameron.dev/" + (sessionStorage.getItem(vKey) ? "get" : "hit") + "/krrishbhanushali-tech/visits";
-      fetch(vUrl).then(function (r) { return r.json(); }).then(function (j) {
-        if (typeof j.value === "number") { vEl.textContent = "visitors " + j.value.toLocaleString(); sessionStorage.setItem(vKey, "1"); }
-      }).catch(function () { vEl.textContent = "visitors n/a"; });
-
-      // ---- command palette (Ctrl/Cmd+K)
-      var pal = document.getElementById("pal"), pin = document.getElementById("palIn"), pl = document.getElementById("palList"), sel = 0, cur = [];
-      function go(id) { return function () { document.getElementById(id).scrollIntoView({ behavior: "smooth" }); }; }
-      function op(u) { return function () { window.open(u, "_blank", "noopener"); }; }
-      var ITEMS = [
-        ["projects", "jump", go("projects")], ["security / thm", "jump", go("security")], ["skills", "jump", go("skills")],
-        ["awards", "jump", go("awards")], ["contact", "jump", go("contact")], ["resume.pdf", "open", op("resume.pdf")],
-        ["github", "open", op("https://github.com/VRCHAMPION")], ["linkedin", "open", op("https://www.linkedin.com/in/krrish-bhanushali-8470a0321")],
-        ["gst invoice scanner", "live", op("https://gst-invoice-scanner.vercel.app")], ["honeylens repo", "open", op("https://github.com/VRCHAMPION/honeylens")], ["fileforensics repo", "open", op("https://github.com/VRCHAMPION/Fileforensics-")],
-        ["email me", "mail", function () { location.href = "mailto:krrishbhanushali26@gmail.com"; }],
-        ["sudo hire-me", "run", function () { go("top")(); run("sudo hire-me"); }]
-      ];
-      function draw() {
-        var q = pin.value.trim().toLowerCase();
-        cur = ITEMS.filter(function (i) { return !q || i[0].indexOf(q) > -1; });
-        sel = Math.min(sel, Math.max(cur.length - 1, 0));
-        pl.innerHTML = cur.length ? "" : '<li><span>no match</span></li>';
-        cur.forEach(function (i, k) {
-          var li = document.createElement("li"); li.setAttribute("role", "option");
-          li.id = "pal-option-" + k;
-          li.setAttribute("aria-selected", String(k === sel));
-          if (k === sel) li.className = "sel";
-          li.innerHTML = "<span></span><small></small>"; li.firstChild.textContent = i[0]; li.lastChild.textContent = i[1];
-          li.addEventListener("click", function () { closeP(); i[2](); });
-          pl.appendChild(li);
-        });
-        if (cur.length) pin.setAttribute("aria-activedescendant", "pal-option-" + sel);
-        else pin.removeAttribute("aria-activedescendant");
-      }
-      var paletteOpener;
-      var paletteClose = document.getElementById("palClose");
-      function openP() {
-        paletteOpener = document.activeElement;
-        pal.hidden = false;
-        pin.value = "";
-        sel = 0;
-        draw();
-        pin.focus();
-      }
-      function closeP() {
-        pal.hidden = true;
-        if (paletteOpener) paletteOpener.focus();
-      }
-      paletteClose.addEventListener("click", closeP);
-      document.getElementById("palBtn").addEventListener("click", openP);
-      pal.addEventListener("click", function (e) { if (e.target === pal) closeP(); });
-      pin.addEventListener("input", function () { sel = 0; draw(); });
-      document.addEventListener("keydown", function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.hidden ? openP() : closeP(); return; }
-        if (pal.hidden) return;
-        if (e.key === "Tab") {
-          e.preventDefault();
-          (document.activeElement === pin ? paletteClose : pin).focus();
-        }
-        else if (e.key === "Escape") { e.preventDefault(); closeP(); }
-        else if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % (cur.length || 1); draw(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + cur.length) % (cur.length || 1); draw(); }
-        else if (e.key === "Enter" && document.activeElement === pin && cur[sel]) { e.preventDefault(); var f = cur[sel][2]; closeP(); f(); }
-      });
-
-      document.querySelectorAll("[popover]").forEach(function (popup) {
-        popup.addEventListener("toggle", function (event) {
-          if (event.newState === "open") popup.querySelector("button").focus();
-        });
-      });
-
-      // ---- boot sequence (first visit per session, skippable)
-      var boot = document.getElementById("boot"), bt = document.getElementById("bootTxt");
-      var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!rm && !sessionStorage.getItem("kb_booted")) {
-        sessionStorage.setItem("kb_booted", "1");
-        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] started shadowapi.service (dev)", "[ OK ] reached target portfolio.target", "", "krrish@kb login: guest"];
-        boot.classList.add("on"); var k = 0, done = false;
-        function end() { if (done) return; done = true; boot.classList.add("off"); setTimeout(function () { boot.classList.remove("on", "off"); }, 260); }
-        (function nx() { if (done) return; if (k < L.length) { bt.textContent += L[k++] + "\n"; setTimeout(nx, 130); } else setTimeout(end, 250); })();
-        ["keydown", "click", "touchstart"].forEach(function (ev) { boot.addEventListener(ev, end); document.addEventListener(ev, end, { once: true }); });
-      }
-    })();
-  </script>
+  <script src="portfolio.js"></script>
 </body>
 
 </html>
