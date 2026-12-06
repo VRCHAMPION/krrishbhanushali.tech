@@ -106,14 +106,14 @@
         whoami:
           "Krrish Bhanushali: 3rd-year B.Tech Computer Engineering at K.J. Somaiya College of Engineering, Mumbai. Honours in Cyber Security & Forensics. CGPA 8.2/10, class of 2028.",
         projects:
-          "[1] FileForensics file triage + forensic report (complete)\n[2] GST Scanner  AI invoice compliance checker (live)\n[3] HoneyLens    SSH honeypot + threat intel (complete)\n[4] Cineverse    movie discovery over TMDB (live)\nnext: ShadowAPI  API attack-surface discovery (building)",
+          "[1] FileForensics file triage + forensic report (complete)\n[2] GST Scanner  AI invoice compliance checker (live)\n[3] HoneyLens    SSH honeypot + threat intel (complete)\n[4] Cineverse    movie discovery over TMDB (live)",
         thm: "TryHackMe: previously recorded top 9% globally (not live)\nPre Security       ████████████████████ 100%\nCyber Security 101 In progress — preparing for SEC1\nCurrent focus: cryptography and password security\nProfile: https://tryhackme.com/p/krrishbhanushali26",
         awards:
           "SWOC   Season 7 contributor, Social Winter of Code\n1st    FTC Algo Trade Competition 2026\nGold   WorldQuant Brain (10,000+ alpha points, Oct 2026)\nTop9% TryHackMe, global (previously recorded)\n429th  TJCTF 2026 of 1,000+, Team VRCHAMPION\nCert   AWS Intro to IAM (Sep 2026)\nCert   TryHackMe Pre Security (Oct 2026)\nSim    Mastercard Cybersecurity, Forage (Oct 2026)\nSim    Deloitte Australia Cyber, Forage (Oct 2026)",
         skills:
           "lang:  C++, Python, JavaScript, TypeScript, Node.js, FastAPI, Express, Next.js, React\ndb:    PostgreSQL, Supabase, Neon\nsec:   Burp Suite, Nmap, Wireshark, NetworkMiner, Autopsy, FTK Imager, Cowrie\ntools: Linux, Git, Docker, AWS, Vercel, Netlify, Grafana, Power BI",
         ls: "projects/  security/  skills/  awards/  contact.txt  resume.pdf  motto.txt",
-        "ls projects": "shadowapi/  honeylens/  fileforensics/  gst-invoice-scanner/  cineverse/",
+        "ls projects": "honeylens/  fileforensics/  gst-invoice-scanner/  cineverse/",
         "cat motto.txt": '"I build backend systems, then try to break them."',
         "cat resume": "opening resume.pdf…",
         "sudo hire-me": "[sudo] password for recruiter: ********\naccess granted.\n> email krrishbhanushali26@gmail.com  (or type: contact)",
@@ -357,7 +357,7 @@
       var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!rm && !sessionStorage.getItem("kb_booted")) {
         sessionStorage.setItem("kb_booted", "1");
-        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] started shadowapi.service (dev)", "[ OK ] reached target portfolio.target", "", "krrish@kb login: guest"];
+        var L = ["KB-OS 2.4 (tty1)", "[ OK ] mounted /home/krrish", "[ OK ] loaded project catalogue", "[ OK ] reached target portfolio.target", "", "krrish@kb login: guest"];
         boot.classList.add("on"); var k = 0, done = false;
         function end() { if (done) return; done = true; boot.classList.add("off"); setTimeout(function () { boot.classList.remove("on", "off"); }, 260); }
         (function nx() { if (done) return; if (k < L.length) { bt.textContent += L[k++] + "\n"; setTimeout(nx, 130); } else setTimeout(end, 250); })();
